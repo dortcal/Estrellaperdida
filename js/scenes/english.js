@@ -5,6 +5,11 @@
     left: { x: 415, y: 440, lab: 'left branch' }, top: { x: 520, y: 300, lab: 'top of the tree' }, under: { x: 520, y: 596, lab: 'under the tree' }, right: { x: 625, y: 440, lab: 'right branch' }, snowman: { x: 800, y: 585, lab: 'next to the snowman' } };
   const ORDER = ['left', 'top', 'under', 'right', 'snowman'];
   let st;
+  /* Ítems usados recientemente por ciclo (localStorage, separado de la partida). Evita repetir frases entre partidas. */
+  const RECENT_KEY = 'estrellaperdida.en.recent';
+  function recentAll() { try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || {}; } catch (e) { return {}; } }
+  function recentIds(cycle) { return recentAll()[cycle] || []; }
+  function saveRecent(cycle, ids) { try { const o = recentAll(); o[cycle] = ids; localStorage.setItem(RECENT_KEY, JSON.stringify(o)); } catch (e) { /* sin almacenamiento: se reparte al azar */ } }
   function belt(target) {
     const { OBJECTS, COLORS } = M(); const set = [target]; const key = o => o.obj + '|' + o.color; const used = new Set([key(target)]);
     const add = o => { if (!used.has(key(o))) { used.add(key(o)); set.push(o); } };
@@ -33,7 +38,11 @@
     },
     begin() {
       EP.Voice.stop(); EP.UI.sub(null); EP.UI.clear(); const cur = EP.State.cur(); st.run = EP.State.startRun('english'); st.t0 = Date.now();
-      const all = EP.U.shuffle(D().english[cur.cycle]); st.queue = all.slice(0, cur.cycle === 3 ? 8 : 10).map(x => Object.assign({ attempts: 0 }, x)); st.total = st.queue.length;
+      const n = cur.cycle === 3 ? 8 : 10, bank = D().english[cur.cycle], rec = recentIds(cur.cycle);
+      /* Primero los ítems que no salieron en las últimas partidas; solo se repiten cuando el banco se agota */
+      const picked = EP.U.shuffle(bank.filter(x => !rec.includes(x.id))).concat(EP.U.shuffle(bank.filter(x => rec.includes(x.id)))).slice(0, n);
+      saveRecent(cur.cycle, picked.map(x => x.id).concat(rec).filter((id, i, a) => a.indexOf(id) === i).slice(0, bank.length - n));
+      st.queue = picked.map(x => Object.assign({ attempts: 0 }, x)); st.total = st.queue.length;
       EP.Audio.music('deseo'); this.hud(); EP.Input.menu = false;
       EP.Input.set({ action: () => this.onAction(), pause: () => EP.Game.pause(), pointerdown: p => this.tap(p), left: () => { if (st.phase === 'place') this.moveSpot(-1); }, right: () => { if (st.phase === 'place') this.moveSpot(1); } });
       this.keyR = e => { if ((e.key === 'r' || e.key === 'R') && ['pick', 'place'].includes(st.phase)) this.repeat(false); }; addEventListener('keydown', this.keyR);

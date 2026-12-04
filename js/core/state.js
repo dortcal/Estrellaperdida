@@ -60,6 +60,9 @@ EP.State = (function () {
 
   /* ---------- Niveles por criterio (solo desempeño observado) ---------- */
   const CRITS = ['LCL 9.1', 'LCL 5.1', 'MAT 2.2', 'MAT 2.1', 'LE 1.1', 'LE 1.2'];
+  /* Umbrales de evidencia (nº de ítems por criterio):
+   * 0 = sin evidencia · 1–2 = evidencia insuficiente (no se valora) · 3–4 = valoración parcial · 5 o más = valoración completa */
+  const EVID = { parcial: 3, completa: 5 };
   function levelFor(p) { return D().levels.find(l => p >= l.min); }
   function summarize(log) {
     log = log || cur().log; const out = {};
@@ -72,9 +75,11 @@ EP.State = (function () {
       let status;
       if (!n) status = 'sin-evidencia';
       else if (k === 'LE 1.2' || k === 'CALC') status = 'descriptivo';
-      else if (n < D().MIN_EVIDENCE) status = 'insuficiente';
-      else status = 'nivel';
-      out[k] = { crit: k, n, first, okAny, pctFirst, pctAny: n ? Math.round(100 * okAny / n) : 0, repeats, status, level: status === 'nivel' ? levelFor(pctFirst) : null };
+      else if (n < EVID.parcial) status = 'insuficiente';
+      else if (n < EVID.completa) status = 'parcial';
+      else status = 'completa';
+      const valorado = status === 'parcial' || status === 'completa';
+      out[k] = { crit: k, n, first, okAny, pctFirst, pctAny: n ? Math.round(100 * okAny / n) : 0, repeats, status, level: valorado ? levelFor(pctFirst) : null };
     });
     return out;
   }
@@ -83,5 +88,5 @@ EP.State = (function () {
     return Object.values(m).sort((a, b) => b.n - a.n);
   }
   load();
-  return { S, set, applySettings, save, newSession, cur, resume, record, startRun, endRun, totalLights, endSession, summarize, errorsByCat, CRITS, store: () => store, storageOk: () => ok };
+  return { S, set, applySettings, save, newSession, cur, resume, record, startRun, endRun, totalLights, endSession, summarize, errorsByCat, CRITS, EVID, store: () => store, storageOk: () => ok };
 })();
