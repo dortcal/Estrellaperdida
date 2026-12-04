@@ -1,0 +1,19 @@
+1
+00:00:01,900 --> 00:00:04,500
+Cada Navidad, una estrella ilumina la isla.
+
+2
+00:00:06,100 --> 00:00:08,900
+Pero Brumo, la nube gruñona, se la ha tragado.
+
+3
+00:00:15,500 --> 00:00:18,140
+Solo queda Chispa, un trocito de estrella.
+
+4
+00:00:19,500 --> 00:00:23,200
+Ayúdala a encender tres luces: letras, números e inglés.
+
+5
+00:00:26,400 --> 00:00:28,680
+Hay que encontrar... la estrella perdida.

@@ -2,9 +2,10 @@
 window.EP = window.EP || {};
 EP.VIDEOS = {
   intro: { src: 'assets/video/intro.mp4', cues: [
-    [2.0, 5.6, '¡Hola! Soy Chispa, un trocito de la estrella de Navidad.'],
-    [5.6, 10.0, 'Brumo, la nube gruñona, se ha tragado la estrella y las luces de la isla se han apagado.'],
-    [12.2, 15.8, 'Baifito y yo necesitamos tu ayuda. Supera tres pruebas para volver a encender las luces.'],
-    [15.8, 19.3, '¡Después subiremos al Teide!']
+    [1.9, 4.5, 'Cada Navidad, una estrella ilumina la isla.'],
+    [6.1, 8.9, 'Pero Brumo, la nube gruñona, se la ha tragado.'],
+    [15.5, 18.2, 'Solo queda Chispa, un trocito de estrella.'],
+    [19.5, 23.2, 'Ayúdala a encender tres luces: letras, números e inglés.'],
+    [26.4, 28.7, 'Hay que encontrar… la estrella perdida.']
   ] }
 };
