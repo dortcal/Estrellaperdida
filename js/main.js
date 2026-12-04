@@ -22,7 +22,7 @@ EP.Game = (function () {
     const s = G.scene, ctx = G.ctx;
     if (s) {
       if (!G.paused && !document.hidden) { try { s.update && s.update(dt); } catch (e) { console.error(e); } EP.Fx.update(dt); }
-      ctx.clearRect(0, 0, 1280, 720); try { s.draw && s.draw(ctx); } catch (e) { console.error(e); } EP.Fx.draw(ctx);
+      const q = EP.UI.quality ? EP.UI.quality() : 1; ctx.setTransform(q, 0, 0, q, 0, 0); ctx.clearRect(0, 0, 1280, 720); try { s.draw && s.draw(ctx); } catch (e) { console.error(e); } EP.Fx.draw(ctx); ctx.setTransform(1, 0, 0, 1, 0, 0); if (EP.UI.drawFill) EP.UI.drawFill();
     }
     requestAnimationFrame(loop);
   }

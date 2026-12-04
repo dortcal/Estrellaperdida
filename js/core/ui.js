@@ -1,7 +1,7 @@
 /* Interfaz DOM: escenario escalable, botones, ventanas modales, ajustes, subtítulos */
 window.EP = window.EP || {};
 EP.UI = (function () {
-  const { h, $, $$ } = EP.U; let subT = null, root, stage;
+  const { h, $, $$ } = EP.U; let subT = null, root, stage; const UI = {};
   const ICON = {
     full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     exitFull: '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -15,26 +15,56 @@ EP.UI = (function () {
   const heart = on => `<svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 15 1 11 1 6.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 11 2.5C23 11 19 15 12 21z" fill="${on ? '#ef476f' : '#3a4478'}"/></svg>`;
   const star = on => `<svg width="24" height="24" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="${EP.Art.starPts(11, 5)}" fill="${on ? '#ffd166' : '#3a4478'}" stroke="${on ? '#ffb703' : '#59649c'}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 
-  /* Relleno de los laterales: copia desenfocada del propio dibujo, ampliada hasta cubrir toda la pantalla */
-  let bg = null, bgOn = false;
-  function bgFill(cv, W, H) {
-    if (!cv) return;
-    if (!bg) { bg = document.createElement('canvas'); bg.id = 'bgfill'; bg.width = 320; bg.height = 180; bg.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;filter:blur(14px) brightness(.9);'; cv.parentNode.insertBefore(bg, cv); }
-    const ex = W > 1281 || H > 721; bg.style.display = ex ? 'block' : 'none'; bgOn = ex;
-    const k = Math.max(W / 320, H / 180) * 1.08; bg.style.width = 320 * k + 'px'; bg.style.height = 180 * k + 'px';
-    bg.style.left = (W - 320 * k) / 2 + 'px'; bg.style.top = (H - 180 * k) / 2 + 'px';
-    if (!bg.loop) { bg.loop = true; const g = bg.getContext('2d'); (function f() { if (bgOn) { try { g.drawImage(cv, 0, 0, 320, 180); } catch (_) {} } requestAnimationFrame(f); })(); }
+  /* Pantalla completa sin bordes: el juego se diseña a 1280×720 y se amplía hasta la altura (o anchura) de la pantalla.
+     El espacio sobrante se rellena continuando el propio dibujo en espejo desde el borde, así no hay bandas.
+     Además el lienzo se dibuja a la resolución real del dispositivo para que se vea nítido. */
+  let bg = null, G2 = null, geo = { W: 1280, H: 720, ox: 0, oy: 0, q: 1 }, probe = null;
+  function insets() {
+    if (!probe) { probe = document.createElement('div'); probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;top:env(safe-area-inset-top);left:env(safe-area-inset-left);right:env(safe-area-inset-right);bottom:env(safe-area-inset-bottom)'; document.body.appendChild(probe); }
+    const r = probe.getBoundingClientRect(); return { l: r.left, t: r.top, r: innerWidth - r.right, b: innerHeight - r.bottom };
   }
+  UI.quality = () => geo.q;
+  UI.drawFill = () => {
+    const cv = $('#cv'); if (!bg || !cv) return; const { W, H, ox, oy, q } = geo; if (!ox && !oy) return;
+    const g = G2; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, bg.width, bg.height); g.drawImage(cv, ox * q, oy * q); // copia bajo el lienzo: evita la línea en las uniones
+    const fade = (x0, y0, x1, y1) => { const gr = g.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, 'rgba(7,13,36,0)'); gr.addColorStop(1, 'rgba(7,13,36,.35)'); g.fillStyle = gr; };
+    if (ox > 0) {
+      const w = Math.min(ox, 1280) * q, hh = 720 * q;
+      g.setTransform(-1, 0, 0, 1, ox * q, 0); g.drawImage(cv, 0, 0, w, hh, ox * q - w, 0, w, hh);
+      g.setTransform(-1, 0, 0, 1, (ox + 1280) * q + 1280 * q, 0); g.drawImage(cv, 1280 * q - w, 0, w, hh, 1280 * q - w, 0, w, hh);
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      fade(ox * q, 0, 0, 0); g.fillRect(0, 0, ox * q, H * q);
+      fade((ox + 1280) * q, 0, W * q, 0); g.fillRect((ox + 1280) * q, 0, ox * q + 2, H * q);
+    }
+    if (oy > 0) {
+      const hh = Math.min(oy, 720) * q, w = 1280 * q;
+      g.setTransform(1, 0, 0, -1, 0, oy * q); g.drawImage(cv, 0, 0, w, hh, 0, oy * q - hh, w, hh);
+      g.setTransform(1, 0, 0, -1, 0, (oy + 720) * q + 720 * q); g.drawImage(cv, 0, 720 * q - hh, w, hh, 0, 720 * q - hh, w, hh);
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      fade(0, oy * q, 0, 0); g.fillRect(0, 0, W * q, oy * q);
+      fade(0, (oy + 720) * q, 0, H * q); g.fillRect(0, (oy + 720) * q, W * q, oy * q + 2);
+    }
+  };
   function fit() {
-    // Escala para que el juego quepa; si la pantalla es más ancha o alta (móviles), el escenario se amplía para ocupar todo el espacio sin bandas negras
     const s = Math.min(innerWidth / 1280, innerHeight / 720);
-    const W = Math.max(1280, innerWidth / s), H = Math.max(720, innerHeight / s);
+    const W = Math.max(1280, innerWidth / s), H = Math.max(720, innerHeight / s), ox = (W - 1280) / 2, oy = (H - 720) / 2;
+    const q = Math.max(1, Math.min(2, s * (devicePixelRatio || 1)));
     stage.style.width = W + 'px'; stage.style.height = H + 'px'; stage.style.transform = `scale(${s})`;
-    const cv = $('#cv'); if (cv) { cv.style.left = ((W - 1280) / 2) + 'px'; cv.style.top = ((H - 720) / 2) + 'px'; }
-    bgFill(cv, W, H);
+    const cv = $('#cv');
+    if (cv) {
+      cv.style.left = ox + 'px'; cv.style.top = oy + 'px'; cv.style.width = '1280px'; cv.style.height = '720px';
+      const pw = Math.round(1280 * q), ph = Math.round(720 * q); if (cv.width !== pw) { cv.width = pw; cv.height = ph; }
+      if (!bg) { bg = document.createElement('canvas'); bg.id = 'bgfill'; bg.setAttribute('aria-hidden', 'true'); bg.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none'; cv.parentNode.insertBefore(bg, cv); G2 = bg.getContext('2d'); }
+      bg.style.display = (ox || oy) ? 'block' : 'none'; bg.style.width = W + 'px'; bg.style.height = H + 'px';
+      const bw = Math.round(W * q), bh = Math.round(H * q); if (bg.width !== bw || bg.height !== bh) { bg.width = bw; bg.height = bh; }
+    }
+    geo = { W, H, ox, oy, q };
+    const ins = insets(); // márgenes seguros (isla dinámica, barra de inicio) en unidades del juego
+    stage.style.setProperty('--sl', ins.l / s + 'px'); stage.style.setProperty('--sr', ins.r / s + 'px');
+    stage.style.setProperty('--st', ins.t / s + 'px'); stage.style.setProperty('--sb', ins.b / s + 'px');
   }
   function init() {
-    stage = $('#stage'); root = $('#ui'); addEventListener('resize', fit); fit();
+    stage = $('#stage'); root = $('#ui'); addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 250)); fit();
     const chrome = $('#chrome');
     const mk = (id, label, fn, ic) => { const b = h('button', { id, 'aria-label': label, title: label, onclick: fn, html: ic }); chrome.appendChild(b); return b; };
     mk('bPause', 'Pausa', () => EP.Game.pause(), ICON.pause).hidden = true;
@@ -112,5 +142,5 @@ EP.UI = (function () {
   /* estructuras reutilizables */
   const lightsRow = (n, max) => h('div', { class: 'lights', 'aria-label': n + ' de ' + max + ' luces', html: Array.from({ length: max }, (_, i) => bulb(i < n)).join('') });
   const heartsRow = (n, max) => h('div', { class: 'lights', 'aria-label': n + ' vidas', html: Array.from({ length: max }, (_, i) => heart(i < n)).join('') });
-  return { init, fit, clear, add, btn, sub, toast, modal, closeModal, settings, showPause, ICON, bulb, heart, star, lightsRow, heartsRow, root: () => root, updMute };
+  return Object.assign(UI, { init, fit, clear, add, btn, sub, toast, modal, closeModal, settings, showPause, ICON, bulb, heart, star, lightsRow, heartsRow, root: () => root, updMute });
 })();

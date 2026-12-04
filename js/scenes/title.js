@@ -81,7 +81,7 @@
       const skip = EP.UI.btn('Saltar ▶▶', { cls: 'ghost sm', def: true, style: { position: 'absolute', right: '20px', bottom: '24px', zIndex: 5 }, onclick: () => this.finish() }); this.skip = skip;
       const V = EP.VIDEOS && EP.VIDEOS.intro;
       if (V) {
-        vid = h('video', { src: V.src, playsinline: '', preload: 'auto', style: { position: 'absolute', inset: 0, width: '1280px', height: '720px', background: '#000', objectFit: 'cover' }, 'aria-label': 'Vídeo de introducción' });
+        vid = h('video', { src: V.src, playsinline: '', preload: 'auto', style: { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', background: '#000', objectFit: 'contain' }, 'aria-label': 'Vídeo de introducción' });
         vid.onended = () => this.finish(); vid.onerror = () => { vid = null; this.cine(my); };
         const vv = vid; vv.ontimeupdate = () => { const c = (V.cues || []).find(c => vv.currentTime >= c[0] && vv.currentTime < c[1]); EP.UI.sub(c && EP.State.S().videoSubs ? c[2] : null, 'es'); };
         root.appendChild(vid); root.appendChild(skip); this.mode = 'video'; EP.Audio.init();
