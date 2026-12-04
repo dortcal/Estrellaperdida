@@ -15,12 +15,23 @@ EP.UI = (function () {
   const heart = on => `<svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 15 1 11 1 6.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 11 2.5C23 11 19 15 12 21z" fill="${on ? '#ef476f' : '#3a4478'}"/></svg>`;
   const star = on => `<svg width="24" height="24" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="${EP.Art.starPts(11, 5)}" fill="${on ? '#ffd166' : '#3a4478'}" stroke="${on ? '#ffb703' : '#59649c'}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 
+  /* Relleno de los laterales: copia desenfocada del propio dibujo, ampliada hasta cubrir toda la pantalla */
+  let bg = null, bgOn = false;
+  function bgFill(cv, W, H) {
+    if (!cv) return;
+    if (!bg) { bg = document.createElement('canvas'); bg.id = 'bgfill'; bg.width = 320; bg.height = 180; bg.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;filter:blur(14px) brightness(.9);'; cv.parentNode.insertBefore(bg, cv); }
+    const ex = W > 1281 || H > 721; bg.style.display = ex ? 'block' : 'none'; bgOn = ex;
+    const k = Math.max(W / 320, H / 180) * 1.08; bg.style.width = 320 * k + 'px'; bg.style.height = 180 * k + 'px';
+    bg.style.left = (W - 320 * k) / 2 + 'px'; bg.style.top = (H - 180 * k) / 2 + 'px';
+    if (!bg.loop) { bg.loop = true; const g = bg.getContext('2d'); (function f() { if (bgOn) { try { g.drawImage(cv, 0, 0, 320, 180); } catch (_) {} } requestAnimationFrame(f); })(); }
+  }
   function fit() {
     // Escala para que el juego quepa; si la pantalla es más ancha o alta (móviles), el escenario se amplía para ocupar todo el espacio sin bandas negras
     const s = Math.min(innerWidth / 1280, innerHeight / 720);
     const W = Math.max(1280, innerWidth / s), H = Math.max(720, innerHeight / s);
     stage.style.width = W + 'px'; stage.style.height = H + 'px'; stage.style.transform = `scale(${s})`;
     const cv = $('#cv'); if (cv) { cv.style.left = ((W - 1280) / 2) + 'px'; cv.style.top = ((H - 720) / 2) + 'px'; }
+    bgFill(cv, W, H);
   }
   function init() {
     stage = $('#stage'); root = $('#ui'); addEventListener('resize', fit); fit();
