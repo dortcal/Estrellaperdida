@@ -32,15 +32,21 @@
       btns.appendChild(h('div', { style: { display: 'flex', gap: '14px' } }, EP.UI.btn('Cómo se juega', { cls: 'ghost', onclick: help }), hist.length ? EP.UI.btn('Informes', { cls: 'ghost', onclick: () => EP.Game.go('report', { saved: 0 }) }) : null));
       EP.UI.add(col, btns);
       root.appendChild(h('div', { class: 'abs', style: { left: '18px', top: '14px', fontSize: '14px', color: 'rgba(255,255,255,.6)' } }, 'Prueba piloto · Primaria · Currículo de Canarias (LOMLOE)'));
-      /* Aviso para iPhone/iPad: añadir a la pantalla de inicio (Safari no ofrece pantalla completa) */
+      /* Aviso al inicio en iPhone/iPad: instalar la app en la pantalla de inicio (Safari no ofrece pantalla completa) */
       const ua = navigator.userAgent, isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-      if (isIOS && !standalone && !sessionStorage.getItem('ep-ios-tip')) {
-        const tip = h('div', { class: 'abs', style: { right: '18px', top: '64px', maxWidth: '300px', padding: '12px 14px', borderRadius: '14px', background: 'rgba(18,22,60,.94)', border: '2px solid #ffd166', fontSize: '15px', lineHeight: 1.35, color: '#fff', zIndex: 30 } },
-          h('b', null, 'Juega a pantalla completa'), h('br'),
-          'Pulsa Compartir ⬆︎ y «Añadir a pantalla de inicio». Ábrelo desde ese icono.',
-          h('div', { style: { marginTop: '8px', textAlign: 'right' } }, h('button', { class: 'ghost sm', onclick: e => { sessionStorage.setItem('ep-ios-tip', '1'); e.currentTarget.closest('div.abs').remove(); } }, 'Entendido')));
-        root.appendChild(tip);
+      if (isIOS && !standalone) {
+        const close = () => card.remove();
+        const card = h('div', { role: 'dialog', 'aria-label': 'Instalar la app', style: { position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: '560px', padding: '24px 28px', borderRadius: '22px', background: 'rgba(18,22,60,.97)', border: '3px solid #ffd166', boxShadow: '0 20px 60px rgba(0,0,0,.6)', color: '#fff', zIndex: 60, pointerEvents: 'auto' } },
+          h('div', { style: { fontFamily: 'Lilita,Fredoka,sans-serif', fontSize: '30px', color: '#ffd166', marginBottom: '8px' } }, '¡Juega a pantalla completa!'),
+          h('div', { style: { fontSize: '19px', lineHeight: 1.4, marginBottom: '12px' } }, 'Instala el juego en tu iPhone para que se abra sin barras del navegador:'),
+          h('ol', { style: { fontSize: '18px', lineHeight: 1.5, margin: '0 0 16px 22px', padding: 0 } },
+            h('li', null, 'Pulsa el botón Compartir ⬆︎ de Safari.'),
+            h('li', null, 'Elige «Añadir a pantalla de inicio».'),
+            h('li', null, 'Pulsa «Añadir» y abre el juego desde ese icono.')),
+          h('div', { style: { display: 'flex', justifyContent: 'flex-end', gap: '12px' } },
+            h('button', { class: 'ghost sm', onclick: close }, 'Seguir en Safari')));
+        root.appendChild(card);
       }
       /* Pie de portada: autoría y licencia (CC BY-NC-ND 4.0). Insignia oficial desde licensebuttons.net; si no carga, queda el texto. */
       root.appendChild(h('footer', { class: 'abs', style: { left: '14px', bottom: '8px', width: 'max-content', maxWidth: '560px', padding: '6px 10px', borderRadius: '10px', background: 'rgba(18,22,60,.82)', textAlign: 'left', color: '#fff', fontSize: '12px', lineHeight: 1.3 } },
