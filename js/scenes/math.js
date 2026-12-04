@@ -1,17 +1,16 @@
 /* Prueba 2 · Matemáticas · «Batalla de nieve»: lanza la bola de nieve al muñeco con el resultado correcto */
 (function () {
   const { h } = EP.U, A = EP.Art, D = () => EP.DATA, S = () => EP.State.S();
-  const LANES = [190, 450, 710, 970], BASE_Y = 478, SHOOT_Y = 628;
+  const LANES = [190, 450, 710, 970], LANES3 = [260, 640, 1020], BASE_Y = 478, SHOOT_Y = 628;
   let st;
+  // Partida: 10 ítems del banco (data/math.js), sin enunciados repetidos y con al menos 3 problemas (MAT 2.2)
   function makeItems(cycle) {
-    const plan = [1, 1, 1, 2, 2, 2, 2, 3, 3, 3], out = [], seen = new Set(); let tries = 0;
-    for (const d of plan) {
-      let it, k = 0; do { it = D().mathMake(cycle, d); k++; } while (seen.has(it.text) && k < 12); seen.add(it.text); out.push(it);
-    }
-    // asegurar evidencia de «problema» (MAT 2.2): al menos 3 de 10 cuando el ciclo los ofrece
-    let np = out.filter(x => x.kind === 'problema').length;
-    for (let i = out.length - 1; i >= 0 && np < 3 && tries < 40; tries++) { const it = D().mathMake(cycle, out[i].d); if (it.kind === 'problema' && !seen.has(it.text)) { seen.add(it.text); out[i] = it; np++; i--; } else if (tries % 5 === 4) i--; }
-    return out.map(x => Object.assign({ attempts: 0, hints: 0, repeats: 0, off: new Set() }, x));
+    return D().mathSession(cycle).map(x => Object.assign({ attempts: 0, hints: 0, repeats: 0, off: new Set() }, x));
+  }
+  // Texto para la voz: los símbolos se leen como palabras
+  function speak(t) {
+    return t.replace(/\?\s*=\s*(\d+)/, 'cuánto falta para llegar a $1').replace(/\s*=\s*\?/, ' es igual a').replace(/\?$/, '')
+      .replace(/×/g, ' por ').replace(/÷/g, ' entre ').replace(/−/g, ' menos ').replace(/\+/g, ' más ').replace(/€/g, ' euros').replace(/%/g, ' por ciento');
   }
   const E = {
     pausable: true,
@@ -44,6 +43,11 @@
       st.dom.card = h('div', { class: 'abs center', style: { top: '82px', minWidth: '520px', maxWidth: '900px', textAlign: 'center', pointerEvents: 'none' } },
         st.dom.lab = h('div', { style: { font: '600 calc(16px*var(--ts)) Fredoka', color: '#ffd166', letterSpacing: '3px' } }, '¡ACIERTA AL MUÑECO QUE TIENE EL RESULTADO!'),
         st.dom.q = h('div', { 'aria-live': 'polite', style: { display: 'inline-block', marginTop: '6px', background: '#fffdf5', color: '#1b2550', borderRadius: '22px', padding: '6px 34px', boxShadow: '0 8px 0 #c9cff0,0 16px 30px rgba(0,0,0,.4)', lineHeight: 1.2 } }));
+      // Apoyo visual (objetos y leyenda) para el 1.er ciclo y, cuando el ítem lo trae, para cualquier ciclo
+      st.dom.vis = h('div', { 'aria-hidden': 'true', style: { fontSize: 'calc(34px*var(--ts))', lineHeight: 1.25, letterSpacing: '2px' } });
+      st.dom.leg = h('div', { style: { fontSize: 'calc(17px*var(--ts))', fontWeight: 600, marginTop: '4px' } });
+      st.dom.vb = h('div', { style: { display: 'none', marginTop: '10px', background: '#fffdf5', color: '#1b2550', borderRadius: '18px', padding: '8px 18px', boxShadow: '0 6px 0 #c9cff0', maxWidth: '860px' } }, st.dom.vis, st.dom.leg);
+      st.dom.card.appendChild(st.dom.vb);
       root.appendChild(st.dom.card);
       root.appendChild(h('div', { class: 'abs', style: { right: '24px', top: '200px', display: 'flex', flexDirection: 'column', gap: '12px' } }, EP.UI.btn('🔊 Leer', { cls: 'ghost sm', onclick: () => this.say() }), EP.UI.btn('💡 Pista', { cls: 'ghost sm', onclick: () => this.hint() })));
       st.dom.hint = h('div', { class: 'bubble abs', style: { left: '24px', bottom: '150px', width: '380px', fontSize: 'calc(19px*var(--ts))', display: 'none' }, role: 'status' }); root.appendChild(st.dom.hint);
@@ -53,10 +57,12 @@
       if (!st.queue.length) return this.finish();
       const it = st.item = st.queue.shift(); st.phase = 'play'; st.itemT = Date.now(); st.ball = null;
       const long = it.text.length > 30; st.dom.q.innerHTML = ''; st.dom.q.style.font = (long ? '600 calc(26px*var(--ts))' : '64px') + ' ' + (long ? 'Fredoka' : 'Lilita'); st.dom.q.style.maxWidth = '860px'; st.dom.q.textContent = it.text;
-      const opts = EP.U.shuffle(it.options); st.men = opts.map((o, i) => ({ x: LANES[i], o, off: false, hit: 0, ph: Math.random() * 6, ok: o.v === it.answer, pop: 0 }));
-      if (EP.State.cur().cycle === 1 && it.kind === 'problema') this.say(true);
+      st.dom.vis.textContent = it.visual || ''; st.dom.leg.textContent = it.legend || ''; st.dom.vb.style.display = it.visual ? 'block' : 'none';
+      const opts = EP.U.shuffle(it.options), L = opts.length === 3 ? LANES3 : LANES; st.men = opts.map((o, i) => ({ x: L[i], o, off: false, hit: 0, ph: Math.random() * 6, ok: o.v === it.answer, pop: 0 }));
+      // 1.er ciclo: cada enunciado se lee en voz alta al empezar
+      if (EP.State.cur().cycle === 1) this.say(true);
     },
-    say(auto) { const it = st.item; if (!it) return; it.repeats++; EP.Voice.say('es_dyn', it.text.replace(/\s*=\s*\?/, ' es igual a').replace(/\?$/, ''), { sub: false }); },
+    say(auto) { const it = st.item; if (!it) return; it.repeats++; EP.Voice.say('es_dyn', speak(it.text), { sub: false }); },
     hint() {
       if (st.phase !== 'play') return; const it = st.item; it.hints++; st.streak = 0; this.upd();
       st.dom.hint.style.display = 'block'; st.dom.hint.innerHTML = '<span class="chip" style="background:#8fd3ff;color:#0b2a55">Pista</span> ' + EP.U.esc(it.hint); EP.Audio.sfx('pop');
@@ -78,7 +84,7 @@
         const first = it.attempts === 1 && !it.hints; m.pop = 1; st.phase = 'fb'; st.streak++; st.best = Math.max(st.best, st.streak); st.pts += Math.max(20, 100 + (it.attempts === 1 ? 10 * Math.min(st.streak, 8) : 0) - it.hints * 30 - (it.attempts - 1) * 25); if (first) st.first++;
         EP.Audio.sfx('good', st.streak); EP.Fx.burst(m.x, 430, { n: 30 }); EP.Fx.text(m.x, 360, '¡' + EP.U.pick(['Bien', 'Genial', 'Eso es', 'Perfecto']) + '!', '#ffd166'); this.resolve(it, true);
         if (st.streak === 3 || st.streak === 6) EP.Voice.say('es_racha', D().chispa.racha); else if (Math.random() < .5) { const k = 'acierto' + (1 + Math.floor(Math.random() * 4)); EP.Voice.say('es_' + k, D().chispa[k]); }
-        this.feedback(true, it); setTimeout(() => { if (st.phase === 'fb' && st.item === it && !st.waiting) this.next(); }, S().calm ? 5200 : 2400);
+        this.feedback(true, it); setTimeout(() => { if (st.phase === 'fb' && st.item === it && !st.waiting) this.next(); }, S().calm ? 5200 : (EP.State.cur().cycle === 1 ? 4200 : 2400));
       } else {
         m.off = true; m.hit = 1; st.streak = 0; EP.Audio.sfx('soft');
         const left = st.men.filter(x => !x.off).length; const final = it.attempts >= 3 || left <= 1;
