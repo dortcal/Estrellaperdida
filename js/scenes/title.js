@@ -31,7 +31,7 @@
       if (cur) btns.appendChild(EP.UI.btn('Continuar partida · ' + cur.code, { cls: 'sm', onclick: () => EP.Game.go('map') }));
       btns.appendChild(h('div', { style: { display: 'flex', gap: '14px' } }, EP.UI.btn('Cómo se juega', { cls: 'ghost', onclick: help }), hist.length ? EP.UI.btn('Informes', { cls: 'ghost', onclick: () => EP.Game.go('report', { saved: 0 }) }) : null));
       EP.UI.add(col, btns);
-      root.appendChild(h('div', { class: 'abs', style: { left: '18px', top: '14px', fontSize: '14px', color: 'rgba(255,255,255,.6)' } }, 'Prueba piloto · Primaria · Currículo de Canarias (LOMLOE)'));
+      root.appendChild(h('div', { class: 'abs', style: { left: '18px', top: '14px', fontSize: '14px', color: 'rgba(255,255,255,.6)' } }, 'Primaria · Currículo de Canarias (LOMLOE)'));
       /* Aviso al inicio en iPhone/iPad: instalar la app en la pantalla de inicio (Safari no ofrece pantalla completa) */
       const ua = navigator.userAgent, isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
