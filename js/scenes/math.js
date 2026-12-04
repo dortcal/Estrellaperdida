@@ -32,7 +32,7 @@
     begin() {
       EP.Voice.stop(); EP.UI.sub(null); EP.UI.clear(); const cur = EP.State.cur(); st.run = EP.State.startRun('math'); st.queue = makeItems(cur.cycle); st.total = st.queue.length; st.t0 = Date.now();
       EP.Audio.music('jingle'); this.hud(); EP.Input.menu = false;
-      EP.Input.set({ action: () => this.onAction(), pause: () => EP.Game.pause(), pointerdown: p => this.tap(p) });
+      EP.Input.set({ action: () => this.onAction(), pause: () => EP.Game.pause(), pointerdown: p => this.tap(p), pointerup: p => this.release(p) });
       this.keyH = e => { if ((e.key === 'h' || e.key === 'H') && st.phase === 'play') this.hint(); }; addEventListener('keydown', this.keyH);
       this.next();
     },
@@ -69,7 +69,12 @@
     },
     tap(p) {
       if (st.phase !== 'play') return; const k = st.men.findIndex(m => Math.abs(p.x - (m.x + 25)) < 120 && p.y > 300 && p.y < 560 && !m.off);
-      if (k >= 0) { st.tx = st.men[k].x; st.px = st.tx; this.throw(); } else st.tx = p.x;
+      if (k >= 0) { st.tx = st.men[k].x; st.px = st.tx; this.throw(); } else { st.tx = p.x; st.tapX = p.x; }
+    },
+    release(p) { // toque corto en zona libre = lanzar (sustituye al botón de acción en pantalla)
+      const x0 = st.tapX; st.tapX = null;
+      if (x0 == null || st.phase !== 'play' || Math.abs(p.x - x0) > 24) return;
+      st.px = st.tx = p.x; this.throw();
     },
     onAction() { if (st.phase === 'fb') this.next(); else if (st.phase === 'play') this.throw(); },
     target() { let best = null, bd = 1e9; st.men.forEach(m => { const d = Math.abs(m.x - st.px); if (d < bd && !m.off) { bd = d; best = m; } }); return bd < 130 ? best : null; },

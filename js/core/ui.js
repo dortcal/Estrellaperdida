@@ -16,7 +16,11 @@ EP.UI = (function () {
   const star = on => `<svg width="24" height="24" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="${EP.Art.starPts(11, 5)}" fill="${on ? '#ffd166' : '#3a4478'}" stroke="${on ? '#ffb703' : '#59649c'}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 
   function fit() {
-    const s = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.transform = `scale(${s})`;
+    // Escala para que el juego quepa; si la pantalla es más ancha o alta (móviles), el escenario se amplía para ocupar todo el espacio sin bandas negras
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    const W = Math.max(1280, innerWidth / s), H = Math.max(720, innerHeight / s);
+    stage.style.width = W + 'px'; stage.style.height = H + 'px'; stage.style.transform = `scale(${s})`;
+    const cv = $('#cv'); if (cv) { cv.style.left = ((W - 1280) / 2) + 'px'; cv.style.top = ((H - 720) / 2) + 'px'; }
   }
   function init() {
     stage = $('#stage'); root = $('#ui'); addEventListener('resize', fit); fit();
