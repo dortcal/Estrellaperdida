@@ -4,7 +4,7 @@
   const ST_NAME = { spell: 'Buzón de las Cartas', math: 'Batalla de Nieve', english: 'Mercadillo (Decorate the tree)', final: 'Cumbre del Teide (reto final)' };
   const TRACE = [
     ['LCL 9.1', 'Buzón de las Cartas (atrapar copos de letras)', 'Atrapa la grafía correcta de cada palabra con el saco de Baifito', 'Ítem, categoría ortográfica, intentos, ayudas, acierto', '% de ítems acertados a la primera (n ≥ 5)'],
-    ['LCL 5.1', 'Reto final: carta con dos faltas', 'Localiza una palabra mal escrita y elige la grafía correcta', 'Falta corregida, intentos al elegir, falsas alarmas', 'Faltas corregidas / falsas alarmas (PARCIAL: no hay redacción)'],
+    ['LCL 5.1', 'Reto final: carta con faltas de ortografía', 'Localiza una palabra mal escrita y elige la grafía correcta', 'Falta corregida, intentos al elegir, falsas alarmas', 'Faltas corregidas / falsas alarmas (PARCIAL: no hay redacción)'],
     ['MAT 2.2', 'Batalla de Nieve (ítems de problema)', 'Lanza la bola al muñeco con el resultado correcto de un problema', 'Ítem, tipo (problema/cálculo), intentos, ayudas', '% de problemas acertados a la primera (n ≥ 5)'],
     ['MAT 2.1', 'Reto final: elegir la operación', 'Elige entre tres operaciones la que resuelve el problema', 'Intentos hasta acertar', 'Elección correcta a la primera (PARCIAL: 1 solo ítem)'],
     ['LE 1.1', 'Mercadillo + reto final en inglés', 'Escucha una instrucción y elige/cuelga el adorno (y lugar) correcto', 'Acierto, intentos, repeticiones, uso de subtítulos', '% de instrucciones ejecutadas a la primera (n ≥ 5)'],

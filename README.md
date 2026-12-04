@@ -7,7 +7,7 @@ Videojuego educativo web (Educación Primaria, 3 ciclos) del estudio **GAME LAB 
 | Buzón de las Cartas | atrapar con el saco de Baifito la letra correcta entre copos que caen | Lengua | LCL 9.1 |
 | Batalla de Nieve | apuntar y lanzar la bola al muñeco con el resultado correcto | Matemáticas | MAT 2.2 |
 | Mercadillo (Decorate the tree) | escuchar a Ginger en inglés y colgar el adorno (y lugar) correcto | Inglés | LE 1.1 / LE 1.2 |
-| Cumbre del Teide (final) | elegir operación · corregir 2 faltas en una carta · instrucción en inglés | Interdisciplinar | MAT 2.1, LCL 5.1, LE 1.1 |
+| Cumbre del Teide (final) | elegir operación · corregir las faltas de una carta (2.º y 3.º ciclo: 5 cartas por ciclo) · instrucción en inglés | Interdisciplinar | MAT 2.1, LCL 5.1, LE 1.1 |
 
 ## Jugar
 - **En línea (GitHub Pages)**: abre la URL publicada. No requiere instalación.
@@ -16,7 +16,7 @@ Videojuego educativo web (Educación Primaria, 3 ciclos) del estudio **GAME LAB 
 - **Accesibilidad**: subtítulos, texto grande, alto contraste, reducir movimiento, modo tranquilo (sin prisa), volumen independiente de música, efectos y voz, repetición de audio y audio lento en inglés.
 
 ## Informe para el profesorado
-Al terminar (o desde «Informe» en el mapa): niveles por criterio **solo con ≥ 10 ítems**, errores por categoría, recomendaciones, intentos, matriz de trazabilidad, impresión y exportación **CSV/JSON**. Datos anónimos (`ESTRELLA-<ciclo>-<n>`) guardados solo en el navegador (`localStorage`). Más en `docs/MATRIZ_TRAZABILIDAD.md`.
+Al terminar (o desde «Informe» en el mapa): niveles por criterio (1-2 ítems: evidencia insuficiente; 3-4: valoración parcial; 5 o más: valoración completa), errores por categoría, recomendaciones, intentos, matriz de trazabilidad e impresión / PDF. Datos anónimos (`ESTRELLA-<ciclo>-<n>`) guardados solo en el navegador (`localStorage`). Más en `docs/MATRIZ_TRAZABILIDAD.md`.
 
 ## Publicar en GitHub Pages (cuenta `estrellaperdida`)
 1. Crea un repositorio público (p. ej. `estrellaperdida`) y sube **todo el contenido de esta carpeta** a la rama `main` (la carpeta debe quedar en la raíz: `index.html` junto a `js/`, `css/`, `data/`, `assets/`).

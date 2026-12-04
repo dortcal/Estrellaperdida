@@ -83,7 +83,7 @@ EP.DATA.levels = [
   { min: 40, id: 2, name: "En proceso", color: "#e9a400" },
   { min: 0,  id: 1, name: "Insuficiente", color: "#d62839" }
 ];
-EP.DATA.MIN_EVIDENCE = 10; // menos ítems → «evidencia insuficiente»
+EP.DATA.MIN_EVIDENCE = 5; // desde 5 ítems, valoración completa (3-4 parcial, 1-2 insuficiente)
 
 /* Textos de Chispa (voz en español). Clave → texto. */
 EP.DATA.chispa = {
