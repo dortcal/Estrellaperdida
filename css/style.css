@@ -80,7 +80,9 @@ table.rep td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.18);vert
 .wd.sel{background:#ffb703;border-bottom-style:solid;outline:3px solid #8d1020}
 .wd.fix{background:#06d6a0;border-bottom-color:#04785a}
 .opt{min-width:150px}
+@page{margin:12mm}
 @media print{
+ #rotate,.modal .x{display:none!important}
  html,body{overflow:visible;height:auto;background:#fff;color:#000}
  #app{position:static;display:block}#stage{transform:none!important;width:auto;height:auto;background:#fff;overflow:visible}
  #cv,#chrome,#pad,#sub,#loading,.noprint{display:none!important}

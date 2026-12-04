@@ -113,7 +113,7 @@
       this.upd();
     },
     resolve(it, ok) {
-      st.done++; const ev = { st: 'spell', crit: 'LCL 9.1', id: 'c' + EP.State.cur().cycle + '-' + it.idx, cat: it.cat, kind: 'ortografia', ok, tries: it.attempts, hints: it.hints, repeats: it.repeats - 1, ms: Date.now() - st.itemT };
+      st.done++; const ev = { st: 'spell', crit: 'LCL 9.1', id: 'c' + EP.State.cur().cycle + '-' + it.idx, cat: it.cat, q: it.text.replace('{}', it.ans), ans: it.ans, kind: 'ortografia', ok, tries: it.attempts, hints: it.hints, repeats: it.repeats - 1, ms: Date.now() - st.itemT };
       EP.State.record(ev); st.log.push(ev); if (!ok || it.attempts > 1) st.missed.push(it);
     },
     feedback(ok, it) {

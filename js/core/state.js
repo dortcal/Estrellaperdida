@@ -84,7 +84,7 @@ EP.State = (function () {
     return out;
   }
   function errorsByCat(log) {
-    const m = {}; (log || cur().log).filter(e => e.st !== 'english' && !e.ok || (e.tries > 1)).forEach(e => { const k = e.st + '|' + (e.cat || '-'); (m[k] = m[k] || { st: e.st, cat: e.cat || '-', n: 0 }).n++; });
+    const m = {}; (log || cur().log).filter(e => e.st !== 'english' && !e.ok || (e.tries > 1)).forEach(e => { const k = e.st + '|' + (e.q || e.id || '') + '|' + (e.cat || '-'); (m[k] = m[k] || { st: e.st, cat: e.cat || '-', q: e.q || null, ans: e.ans || null, n: 0 }).n++; });
     return Object.values(m).sort((a, b) => b.n - a.n);
   }
   load();

@@ -46,7 +46,7 @@
       box.appendChild(tb);
       box.appendChild(h('div', { class: 'note' }, 'Criterios trabajados ≠ criterios con evidencia ≠ criterios dominados. Ningún criterio se declara «dominado» a partir de esta sola partida, ni con menos de ' + EV.completa + ' ítems.'));
       const err = ST().errorsByCat(c.log); box.appendChild(h('h2', null, 'Errores y dificultades detectadas'));
-      box.appendChild(err.length ? h('ul', null, err.slice(0, 8).map(e => h('li', null, (ST_NAME[e.st] || e.st) + ' — ' + e.cat + ': ' + e.n)) ) : h('div', null, 'No se registraron errores ni segundos intentos.'));
+      box.appendChild(err.length ? h('ul', null, err.slice(0, 12).map(e => h('li', null, (ST_NAME[e.st] || e.st) + ' — ' + (e.q ? '«' + e.q + '»' + (e.ans ? ' (respuesta: ' + e.ans + ')' : '') : e.cat) + (e.n > 1 ? ' · ' + e.n + ' fallos' : ''))) ) : h('div', null, 'No se registraron errores ni segundos intentos.'));
       box.appendChild(h('h2', null, 'Recomendaciones de refuerzo')); box.appendChild(h('ul', null, recs(c, sum).map(r => h('li', null, r))));
       box.appendChild(h('h2', null, 'Intentos y evolución')); const at = h('table', { class: 'rep' }, h('tr', null, ['Prueba', 'Intento', '1.er intento', 'Luces', 'Puntos', 'Tiempo'].map(x => h('th', null, x))));
       (c.runLog || []).forEach(r => at.appendChild(h('tr', null, h('td', null, ST_NAME[r.st] || r.st), h('td', null, r.run), h('td', null, (r.first != null ? r.first : '–') + (r.n ? ' / ' + r.n : '')), h('td', null, r.lights != null ? r.lights : '–'), h('td', null, r.pts != null ? r.pts : '–'), h('td', null, r.ms ? fmtT(r.ms) : '–'))));

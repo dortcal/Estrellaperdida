@@ -102,7 +102,7 @@
       this.upd();
     },
     resolve(it, ok) {
-      st.done++; const ev = { st: 'math', crit: 'MAT 2.2', id: it.id, cat: it.kind + '·' + it.d, kind: it.kind, ok, tries: it.attempts, hints: it.hints, repeats: it.repeats, ms: Date.now() - st.itemT };
+      st.done++; const ev = { st: 'math', crit: 'MAT 2.2', id: it.id, cat: it.kind + '·' + it.d, q: it.text, kind: it.kind, ok, tries: it.attempts, hints: it.hints, repeats: it.repeats, ms: Date.now() - st.itemT };
       EP.State.record(ev); if (!ok || it.attempts > 1 || it.hints) st.missed.push(it); st.dom.prog.textContent = st.done + ' / ' + st.total;
     },
     feedback(ok, it, fin) {

@@ -111,7 +111,7 @@
     },
     afterHang() {
       const a = st.anim; st.anim = null; st.hung.push({ obj: a.held.obj, color: a.held.color, x: a.tx, y: a.ty, spot: a.spot }); EP.Audio.sfx('hang'); EP.Fx.burst(a.tx, a.ty, { n: 22, up: 120 });
-      const cur = EP.State.cur(), it = st.item, g = D().ginger; const ev = { st: 'english', crit: 'LE 1.1', id: it.id + (it.steps.length > 1 ? '.' + (st.step + 1) : ''), cat: cur.cycle === 1 ? 'objeto+color' : 'objeto+color+lugar', kind: 'comprension-oral', ok: a.ok, tries: st.wrong + 1, hints: st.hint, repeats: st.rep, slow: st.slow, subs: st.subsOn ? 1 : 0, ms: Date.now() - st.stepT };
+      const cur = EP.State.cur(), it = st.item, g = D().ginger; const ev = { st: 'english', crit: 'LE 1.1', id: it.id + (it.steps.length > 1 ? '.' + (st.step + 1) : ''), q: it.say, cat: cur.cycle === 1 ? 'objeto+color' : 'objeto+color+lugar', kind: 'comprension-oral', ok: a.ok, tries: st.wrong + 1, hints: st.hint, repeats: st.rep, slow: st.slow, subs: st.subsOn ? 1 : 0, ms: Date.now() - st.stepT };
       EP.State.record(ev); st.rep = 0; st.slow = 0; if (a.first) { st.first++; st.streak++; st.best = Math.max(st.best, st.streak); st.pts += 100 + 10 * Math.min(st.streak, 8); EP.Fx.text(a.tx, a.ty - 50, EP.U.pick(['Great!', 'Yes!', 'Wow!', 'Well done!']), '#ffd166'); } else if (a.ok) { st.pts += 50; EP.Fx.text(a.tx, a.ty - 50, 'Good!', '#ffd166'); } else { st.missed.push(it); EP.Fx.text(a.tx, a.ty - 50, 'Next time!', '#fff'); }
       if (a.ok) { const k = EP.U.pick(['great', 'yes', 'wow']); EP.Voice.say('en_' + k, g[k], { lang: 'en', sub: false }); }
       st.dom.pts.textContent = st.pts; st.dom.msg.innerHTML = '';
