@@ -91,3 +91,12 @@ table.rep td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.18);vert
 .reportbox h2{font-family:Lilita,sans-serif;color:#ffd166;margin:22px 0 8px;font-weight:400;font-size:28px}
 .reportbox .note{background:rgba(255,255,255,.1);border-left:6px solid #ffd166;padding:8px 12px;border-radius:8px;margin:8px 0}
 @media print{.reportbox{position:static!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;background:#fff!important;color:#000!important;border:0!important;box-shadow:none!important}.reportbox .note{background:#f2f2f2;color:#000}table.rep td,table.rep th{font-size:12px}}
+
+/* Aviso de orientación: móviles pequeños en vertical */
+#rotate{display:none;position:fixed;inset:0;z-index:100;background:#0b1433;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px;text-align:center;font-family:Lilita,Fredoka,sans-serif;color:#fff}
+#rotate p{margin:0;font-size:32px;line-height:1.25;letter-spacing:1px}
+#rotate .rot-sub{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:20px;color:rgba(255,255,255,.75);letter-spacing:0}
+@keyframes rot{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#rotate .rot-ico{animation:rot 2.4s ease-in-out infinite}
+@media (orientation: portrait) and (max-width: 720px){#rotate{display:flex}}
+@media (prefers-reduced-motion: reduce){#rotate .rot-ico{animation:none}}

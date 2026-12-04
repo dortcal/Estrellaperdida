@@ -3,6 +3,8 @@ window.EP = window.EP || {};
 EP.UI = (function () {
   const { h, $, $$ } = EP.U; let subT = null, root, stage;
   const ICON = {
+    full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    exitFull: '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
     on: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="#fff"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
     off: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#ff8fa3" stroke-width="2.4" stroke-linecap="round"/></svg>',
@@ -23,7 +25,34 @@ EP.UI = (function () {
     mk('bPause', 'Pausa', () => EP.Game.pause(), ICON.pause).hidden = true;
     mk('bMute', 'Silenciar o activar el sonido', () => { EP.State.set('muted', !EP.State.S().muted); updMute(); }, ICON.on);
     mk('bSet', 'Opciones', () => settings(), ICON.gear);
+    const fsOk = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    if (fsOk) {
+      const bf = mk('bFull', 'Pantalla completa', () => toggleFull(), ICON.full);
+      document.addEventListener('fullscreenchange', () => updFull(bf));
+      document.addEventListener('webkitfullscreenchange', () => updFull(bf));
+      updFull(bf);
+    }
     updMute(); EP.Input.bindPad($('#pad'));
+  }
+  /* Pantalla completa: solo se puede pedir con un gesto del usuario (el botón). En móviles que
+     lo permiten, intenta bloquear la orientación en horizontal; si no, la pantalla de «gira el móvil» lo indica. */
+  function toggleFull() {
+    const d = document;
+    if (!(d.fullscreenElement || d.webkitFullscreenElement)) {
+      const el = d.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) { const p = req.call(el); if (p && p.catch) p.catch(() => {}); }
+      try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) {}
+    } else {
+      const ex = d.exitFullscreen || d.webkitExitFullscreen;
+      if (ex) { const p = ex.call(d); if (p && p.catch) p.catch(() => {}); }
+    }
+  }
+  function updFull(b) {
+    const on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    b.innerHTML = on ? ICON.exitFull : ICON.full;
+    b.setAttribute('aria-label', on ? 'Salir de pantalla completa' : 'Pantalla completa');
+    b.title = b.getAttribute('aria-label');
   }
   const updMute = () => { const b = $('#bMute'); if (b) b.innerHTML = EP.State.S().muted ? ICON.off : ICON.on; };
   const showPause = on => { const b = $('#bPause'); if (b) b.hidden = !on; };

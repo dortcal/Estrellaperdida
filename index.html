@@ -11,6 +11,11 @@
 </head>
 <body>
 <noscript><p style="color:#fff;padding:2em;font:20px sans-serif">Este juego necesita JavaScript activado.</p></noscript>
+<div id="rotate" role="status" aria-live="polite">
+  <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" class="rot-ico"><rect x="38" y="14" width="44" height="80" rx="9" fill="none" stroke="#ffd166" stroke-width="5"/><circle cx="60" cy="84" r="3.5" fill="#ffd166"/><path d="M96 30 Q112 60 96 90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M24 30 Q8 60 24 90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+  <p>Gira el móvil en horizontal para jugar</p>
+  <p class="rot-sub">La Estrella Perdida necesita la pantalla en horizontal.</p>
+</div>
 <div id="app">
   <div id="stage" role="application" aria-label="La Estrella Perdida">
     <canvas id="cv" width="1280" height="720" aria-hidden="true"></canvas>
