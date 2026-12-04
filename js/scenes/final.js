@@ -1,7 +1,8 @@
-/* Reto final · Cumbre del Teide: tres retos (operación, carta con dos faltas, instrucción en inglés) para devolver la luz a la estrella */
+/* Reto final · Cumbre del Teide: tres retos (operación, carta con faltas, instrucción en inglés) para devolver la luz a la estrella */
 (function () {
   const { h } = EP.U, A = EP.Art, D = () => EP.DATA, ST = () => EP.State;
   let st;
+  const lastLetter = {}; // última carta usada por ciclo, para no repetirla seguida
   const rec = (crit, id, cat, kind, ok, tries, extra) => ST().record(Object.assign({ st: 'final', crit, id, cat, kind, ok, tries, hints: 0, repeats: 0, ms: Date.now() - st.t0 }, extra || {}));
   const card = (w) => h('div', { class: 'panel abs', style: { left: ((1280 - w) / 2) + 'px', top: '150px', width: w + 'px', textAlign: 'center', fontSize: 'calc(24px*var(--ts))', lineHeight: 1.4 } });
   const E = {
@@ -40,25 +41,36 @@
       root.appendChild(h('div', { class: 'abs', style: { right: '24px', top: '96px' } }, EP.UI.btn('🔊 Leer', { cls: 'ghost sm', onclick: () => EP.Voice.say('es_dyn', q.text, { sub: false }) })));
       if (cyc === 1) EP.Voice.say('es_dyn', q.text, { sub: false });
     },
-    /* ---------- Reto 2: la carta con dos faltas ---------- */
+    /* ---------- Reto 2: la carta con faltas ---------- */
     letter() {
-      this.head(2, 'La carta con dos faltas'); const cyc = ST().cur().cycle, root = EP.UI.root(); const src = EP.U.pick(D().letters[cyc]);
-      const words = []; src.split(/(\[\[.+?\]\])/).forEach(part => { const m = part.match(/^\[\[(.+?)\|(.+?)(?:\|(.+?))?\]\]$/); if (m) words.push({ t: m[1], good: m[2], alt: m[3] || m[1], err: m[1] !== m[2] }); else part.split(/\s+/).filter(Boolean).forEach(w => words.push({ t: w, err: false })); });
+      this.head(2, 'La carta con faltas'); const cyc = ST().cur().cycle, root = EP.UI.root();
+      /* Carta al azar; no vuelve a salir la misma que la última vez en este ciclo */
+      const pool = D().letters[cyc]; let k = Math.floor(Math.random() * pool.length); if (pool.length > 1 && k === lastLetter[cyc]) k = (k + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length; lastLetter[cyc] = k; const src = pool[k];
+      /* Tokens: palabras (clicables), signos (texto) y espacios; [[mal|bien|otra]] es una palabra con falta */
+      const words = [], seq = [];
+      (src.match(/\[\[.+?\]\]|[\p{L}\p{N}]+(?:['’][\p{L}]+)?|\s+|[^\p{L}\p{N}\s]/gu) || []).forEach(s => {
+        const m = s.match(/^\[\[(.+?)\|(.+?)(?:\|(.+?))?\]\]$/);
+        if (m) { const w = { t: m[1], good: m[2], alt: m[3] || m[1], err: m[1] !== m[2] }; words.push(w); seq.push({ w }); }
+        else if (/[\p{L}\p{N}]/u.test(s)) { const w = { t: s, err: false }; words.push(w); seq.push({ w }); }
+        else seq.push({ s: /\s/.test(s) ? ' ' : s });
+      });
       let found = 0, falseAl = 0; const faults = words.filter(w => w.err), need = faults.length;
-      const c = card(1000); c.style.top = '110px'; c.appendChild(h('div', { class: 'lilita', style: { fontSize: '28px', color: '#ffd166' } }, 'Encuentra las ' + need + ' faltas de ortografía'));
-      const paper = h('div', { style: { background: '#fff8e6', color: '#3b2a14', borderRadius: '14px', padding: '18px 22px', margin: '12px 0', textAlign: 'left', fontSize: 'calc(26px*var(--ts))', lineHeight: 1.9, boxShadow: 'inset 0 0 0 3px #e7cf9c' } });
+      const c = card(1000); c.style.top = '96px'; c.appendChild(h('div', { class: 'lilita', style: { fontSize: '28px', color: '#ffd166' } }, 'Encuentra las ' + need + ' faltas de ortografía'));
+      const paper = h('div', { style: { background: '#fff8e6', color: '#3b2a14', borderRadius: '14px', padding: '16px 22px', margin: '10px 0', textAlign: 'left', fontSize: 'calc(23px*var(--ts))', lineHeight: 1.7, boxShadow: 'inset 0 0 0 3px #e7cf9c' } });
       const info = h('div', { style: { minHeight: '40px', fontWeight: 600 }, 'aria-live': 'polite' }, 'Toca una palabra que creas mal escrita.'); const pick = h('div', { style: { minHeight: '60px', display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' } });
-      words.forEach(w => { const sp = h('button', { class: 'wd', type: 'button', style: { all: 'unset', cursor: 'pointer', padding: '0 4px', borderRadius: '6px', margin: '0 1px' }, tabindex: 0 }, w.t); w.el = sp; sp.onmouseenter = () => { if (!w.fixed) sp.style.background = '#ffe9a8'; }; sp.onmouseleave = () => { if (!w.fixed) sp.style.background = ''; };
+      words.forEach(w => { const sp = h('button', { class: 'wd', type: 'button', style: { all: 'unset', cursor: 'pointer', padding: '0 2px', borderRadius: '6px', margin: '0' }, tabindex: 0 }, w.t); w.el = sp; sp.onmouseenter = () => { if (!w.fixed) sp.style.background = '#ffe9a8'; }; sp.onmouseleave = () => { if (!w.fixed) sp.style.background = ''; };
         sp.onclick = () => { if (w.fixed || st.busy) return; pick.innerHTML = '';
           if (!w.err) { falseAl++; EP.Audio.sfx('soft'); info.textContent = '«' + w.t.replace(/[.,;:!?¡¿]/g, '') + '» está bien escrita. Sigue buscando.'; return; }
           let tr = 0; st.busy = true; info.textContent = '¿Cómo se escribe bien?'; const opts = EP.U.shuffle([w.good, w.t, w.alt].filter((v, i, a) => a.indexOf(v) === i));
           opts.forEach(o => { const b = EP.UI.btn(o, { cls: 'ghost', style: { fontSize: '26px' }, onclick: () => { tr++;
             if (o === w.good) { w.fixed = true; w.ok = true; sp.textContent = w.good; sp.style.background = '#b8f0c8'; sp.style.fontWeight = 700; pick.innerHTML = ''; st.busy = false; found++; EP.Audio.sfx('good'); info.textContent = '¡Corregida!';
               rec('LCL 5.1', 'fin-carta-' + cyc + '-' + found, 'detectar-falta', 'revision', true, tr, { fa: falseAl }); if (found === need) { fin(); } }
-            else { b.disabled = true; b.style.opacity = .45; EP.Audio.sfx('soft'); info.textContent = 'Casi. Fíjate en la regla y prueba otra vez.'; if (tr >= 2 && opts.length - tr === 1) { /* queda una */ } } } }); pick.appendChild(b); }); }; paper.appendChild(sp); paper.appendChild(document.createTextNode(' ')); });
+            else { b.disabled = true; b.style.opacity = .45; EP.Audio.sfx('soft'); info.textContent = 'Casi. Fíjate en la regla y prueba otra vez.'; if (tr >= 2 && opts.length - tr === 1) { /* queda una */ } } } }); pick.appendChild(b); }); }; });
+      seq.forEach(k => paper.appendChild(k.w ? k.w.el : document.createTextNode(k.s)));
       const fin = () => { st.busy = false; this.solved(falseAl === 0); info.textContent = '¡La carta está lista para los Reyes Magos!'; };
-      c.appendChild(paper); c.appendChild(info); c.appendChild(pick); root.appendChild(c);
-      root.appendChild(h('div', { class: 'abs', style: { right: '24px', top: '96px' } }, EP.UI.btn('🔊 Leer carta', { cls: 'ghost sm', onclick: () => EP.Voice.say('es_dyn', words.map(w => w.t).join(' '), { sub: false }) })));
+      c.appendChild(paper); c.appendChild(info); c.appendChild(pick);
+      c.appendChild(h('div', { style: { textAlign: 'right', marginTop: '6px' } }, EP.UI.btn('🔊 Leer carta', { cls: 'ghost sm', onclick: () => EP.Voice.say('es_dyn', seq.map(k => k.w ? k.w.t : k.s).join(''), { sub: false }) })));
+      root.appendChild(c);
     },
     /* ---------- Reto 3: instrucción en inglés ---------- */
     english() {

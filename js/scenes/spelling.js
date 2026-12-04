@@ -1,16 +1,34 @@
 /* Prueba 1 · Lengua · «Copos de letras»: Baifito atrapa en su saco el copo con la letra correcta */
 (function () {
   const { h } = EP.U, A = EP.Art, D = () => EP.DATA, S = () => EP.State.S();
-  const TOTAL = 10, LANES = [180, 340, 500, 660, 820, 980, 1110], GROUND = 585;
+  const TOTAL = 10, LANES = [180, 340, 500, 660, 820, 980], GROUND = 585, SPAWN_Y = 290;
   const COLS = ['#1d6fd1', '#e63946', '#2a9d5c', '#8338ec'];
+  const MEAS = document.createElement('canvas').getContext('2d');
   let st;
+  /* Parte de la palabra antes y después del hueco ({}), solo con letras: «tu{}ones» → tu / ones */
+  const parts = it => { const m = it.text.match(/([\p{L}]*)\{\}([\p{L}]*)/u); return { pre: m ? m[1] : '', suf: m ? m[2] : '' }; };
+  const fullWord = it => { const p = parts(it); return (p.pre + it.ans + p.suf).toLowerCase(); };
+  /* Elige 10 ítems: reparto por dificultad, sin repetir la misma palabra ni el mismo ítem en una partida */
   function pickItems(cycle) {
-    const all = D().spelling[cycle].map((it, i) => ({ idx: i, cat: it[0], d: it[1], text: it[2], ans: it[3], opts: it[4], rule: it[5] }));
+    const all = D().spelling[cycle].map((it, i) => ({ idx: i, cat: it[0], d: it[1], text: it[2], ans: it[3], opts: it[4], rule: it[5], rec: it[6] !== false }));
     const by = { 1: [], 2: [], 3: [] }; all.forEach(x => (by[Math.min(3, x.d)] || by[3]).push(x));
-    const want = [[1, 3], [2, 4], [3, 3]], out = [], used = new Set(); const seenCat = {};
-    want.forEach(([d, n]) => { const pool = EP.U.shuffle(by[d]); pool.sort((a, b) => (seenCat[a.cat] || 0) - (seenCat[b.cat] || 0)); for (const x of pool) { if (out.filter(o => o.d === d).length >= n) break; out.push(x); used.add(x.idx); seenCat[x.cat] = (seenCat[x.cat] || 0) + 1; } });
-    const rest = EP.U.shuffle(all.filter(x => !used.has(x.idx))); while (out.length < TOTAL && rest.length) out.push(rest.pop());
+    const want = [[1, 3], [2, 4], [3, 3]], out = [], used = new Set(), words = new Set(), seenCat = {};
+    const free = x => !used.has(x.idx) && !words.has(fullWord(x));
+    const take = x => { out.push(x); used.add(x.idx); words.add(fullWord(x)); seenCat[x.cat] = (seenCat[x.cat] || 0) + 1; };
+    want.forEach(([d, n]) => { const pool = EP.U.shuffle(by[d]); pool.sort((a, b) => (seenCat[a.cat] || 0) - (seenCat[b.cat] || 0)); for (const x of pool) { if (out.filter(o => o.d === d).length >= n) break; if (free(x)) take(x); } });
+    const rest = EP.U.shuffle(all.filter(free)); while (out.length < TOTAL && rest.length) { const x = rest.pop(); if (free(x)) take(x); }
     return out.sort((a, b) => a.d - b.d || Math.random() - .5).map(x => Object.assign({ attempts: 0, hints: 0, repeats: 0 }, x));
+  }
+  /* Ancho del hueco según la longitud de la respuesta */
+  const gapW = it => Math.max(44, it.ans.length * 26);
+  /* Copos: texto grande en una tarjeta clara, con ancho medido para que no se pisen */
+  const fontFor = s => (s.length <= 2 ? 52 : s.length <= 4 ? 44 : s.length <= 7 ? 36 : 32) + 'px Lilita, Fredoka, sans-serif';
+  function spawn(it, slow) {
+    const cyc = EP.State.cur().cycle, base = S().calm ? 26 : [0, 40, 46, 52][cyc] + (it.d - 1) * 4;
+    const items = it.opts.map((o, i) => { MEAS.font = fontFor(o); const tw = Math.ceil(MEAS.measureText(o).width); return { opt: o, font: fontFor(o), w: Math.max(96, tw + 36), c: COLS[i % 4], ok: o === it.ans }; });
+    const cand = EP.U.shuffle(LANES), placed = [];
+    items.forEach(f => { const x = cand.find(x => placed.every(p => Math.abs(p.x - x) >= (p.w + f.w) / 2 + 16)); f.x = x !== undefined ? x : cand[placed.length % cand.length]; placed.push(f); });
+    return items.map((f, i) => ({ opt: f.opt, font: f.font, w: f.w, x: f.x, y: SPAWN_Y, wait: i * (slow ? 2.4 : 1.7), vy: base * (.9 + Math.random() * .2), c: f.c, ph: Math.random() * 6, gone: false, ok: f.ok }));
   }
   const E = {
     pausable: true,
@@ -23,7 +41,7 @@
       root.appendChild(h('div', { class: 'bubble abs', style: { left: '60px', top: '90px', width: '560px' } }, h('div', { class: 'chip', style: { background: '#ffd166', color: '#4a1d00', marginBottom: '6px' } }, 'Prueba 1 · Lengua'), h('div', null, d.ortografia_intro)));
       root.appendChild(h('div', { class: 'panel abs', style: { left: '660px', top: '110px', width: '560px', fontSize: 'calc(21px*var(--ts))', lineHeight: 1.4 } },
         h('div', { class: 'lilita', style: { fontSize: '34px', color: '#ffd166' } }, 'Copos de letras'),
-        h('p', { style: { margin: '8px 0' } }, 'Lee la frase de la carta. Caen copos con letras: atrapa el que completa bien la palabra.'),
+        h('p', { style: { margin: '8px 0' } }, 'Mira la palabra de arriba y lee la frase de la carta. Caen copos con letras: atrapa el que completa bien la palabra.'),
         h('p', { style: { margin: '8px 0' } }, h('span', { class: 'key' }, '◀'), ' ', h('span', { class: 'key' }, '▶'), ' mueven a Baifito · ', h('span', { class: 'key' }, 'ESPACIO'), ' escucha la frase · ', h('span', { class: 'key' }, 'H'), ' pista'),
         h('p', { style: { margin: '8px 0' } }, 'También puedes arrastrar con el dedo o el ratón.')));
       root.appendChild(h('div', { class: 'abs center', style: { top: '520px' } }, EP.UI.btn('¡A JUGAR!', { cls: 'red', def: true, style: { fontSize: '40px', minWidth: '360px' }, onclick: () => this.begin() })));
@@ -38,8 +56,10 @@
     },
     hud() {
       const root = EP.UI.root(); st.dom = {};
-      st.dom.card = h('div', { class: 'abs center', style: { top: '84px', width: '820px', background: '#fffaf0', borderRadius: '18px', padding: '14px 26px 16px', color: '#3b2a1a', boxShadow: '0 12px 28px rgba(0,0,0,.45)', border: '4px solid #e9b872', pointerEvents: 'none', zIndex: 3 } },
-        st.dom.head = h('div', { style: { font: '600 calc(17px*var(--ts)) Fredoka', color: '#8a5a2b' } }), st.dom.sent = h('div', { 'aria-live': 'polite', style: { font: '500 calc(30px*var(--ts)) Fredoka', marginTop: '4px', lineHeight: 1.25 } }));
+      st.dom.card = h('div', { class: 'abs center', style: { top: '74px', width: '860px', background: '#fffaf0', borderRadius: '18px', padding: '12px 26px 14px', color: '#3b2a1a', boxShadow: '0 12px 28px rgba(0,0,0,.45)', border: '4px solid #e9b872', pointerEvents: 'none', zIndex: 3 } },
+        st.dom.head = h('div', { style: { font: '600 calc(16px*var(--ts)) Fredoka', color: '#8a5a2b' } }),
+        st.dom.word = h('div', { 'aria-live': 'polite', style: { marginTop: '4px', lineHeight: 1.1 } }),
+        st.dom.sent = h('div', { 'aria-live': 'polite', style: { font: '500 calc(26px*var(--ts)) Fredoka', marginTop: '6px', lineHeight: 1.25 } }));
       st.dom.pts = h('b', { class: 'lilita', style: { fontSize: '26px', color: '#ffd166' } }, '0'); st.dom.streak = h('span', null);
       root.appendChild(h('div', { class: 'hud' }, h('div', { class: 'pill' }, 'Puntos ', st.dom.pts), h('div', { class: 'pill' }, 'Racha ', st.dom.streak)));
       st.dom.card.style.pointerEvents = 'none'; root.appendChild(st.dom.card);
@@ -48,17 +68,26 @@
       root.appendChild(st.dom.tools);
       st.dom.calm = S().calm ? h('div', { class: 'abs', style: { left: '16px', top: '200px' } }, h('span', { class: 'chip', style: { background: '#06d6a0', color: '#053b2c' } }, 'Modo tranquilo')) : null; st.dom.calm && root.appendChild(st.dom.calm);
     },
-    sentenceHTML(it, fill) { const [a, b] = it.text.split('{}'); const gap = fill ? `<span style="display:inline-block;min-width:38px;text-align:center;border-bottom:5px solid #06d6a0;color:#06845f;font:36px Lilita">${EP.U.esc(it.ans)}</span>` : '<span style="display:inline-block;width:56px;border-bottom:5px solid #ff9f1c">&nbsp;</span>'; return EP.U.esc(a) + gap + EP.U.esc(b); },
+    /* Palabra completa con su hueco (sin revelar la letra hasta responder) */
+    wordHTML(it, fill) {
+      const p = parts(it), gap = fill ? `<span style="display:inline-block;min-width:${gapW(it)}px;text-align:center;border-bottom:5px solid #06d6a0;color:#06845f">${EP.U.esc(it.ans)}</span>` : `<span style="display:inline-block;width:${gapW(it)}px;border-bottom:5px solid #ff9f1c">&nbsp;</span>`;
+      return `<span style="font:600 calc(15px*var(--ts)) Fredoka;color:#8a5a2b;margin-right:10px">PALABRA</span><span style="font-family:Lilita,Fredoka,sans-serif;font-size:calc(40px*var(--ts));color:#3b2a1a">${EP.U.esc(p.pre)}${gap}${EP.U.esc(p.suf)}</span>`;
+    },
+    /* Frase: solo aparece el hueco; el resto de palabras van completas */
+    sentenceHTML(it, fill) {
+      const [a, b] = it.text.split('{}'); const gap = fill ? `<span style="display:inline-block;min-width:${gapW(it)}px;text-align:center;border-bottom:5px solid #06d6a0;color:#06845f;font:36px Lilita">${EP.U.esc(it.ans)}</span>` : `<span style="display:inline-block;width:${gapW(it)}px;border-bottom:5px solid #ff9f1c">&nbsp;</span>`;
+      return EP.U.esc(a) + gap + EP.U.esc(b);
+    },
     next() {
       EP.Voice.stop(); st.fb && st.fb.remove(); st.fb = null;
       if (!st.queue.length) return this.finish();
       const it = st.item = st.queue.shift(); st.phase = 'play'; st.itemT = Date.now();
-      st.dom.head.textContent = 'Carta ' + (st.done + 1) + ' de ' + st.total + ' · para los Reyes Magos'; st.dom.sent.innerHTML = this.sentenceHTML(it, false);
-      const lanes = EP.U.shuffle(LANES).slice(0, it.opts.length), cyc = EP.State.cur().cycle, base = S().calm ? 34 : [0, 50, 60, 70][cyc] + (it.d - 1) * 6;
-      st.flakes = it.opts.map((o, i) => ({ opt: o, x: lanes[i], y: 215, wait: i * (S().calm ? 2.4 : 1.7), vy: base * (.9 + Math.random() * .2), c: COLS[i % 4], ph: Math.random() * 6, gone: false, ok: o === it.ans }));
+      st.dom.head.textContent = 'Carta ' + (st.done + 1) + ' de ' + st.total + ' · para los Reyes Magos';
+      st.dom.word.innerHTML = this.wordHTML(it, false); st.dom.sent.innerHTML = this.sentenceHTML(it, false);
+      st.flakes = spawn(it, S().calm);
       this.say();
     },
-    say() { const it = st.item; if (!it) return; it.repeats++; EP.Voice.say('es_sp' + EP.State.cur().cycle + '_' + it.idx, it.text.replace('{}', it.ans), { sub: false }); },
+    say() { const it = st.item; if (!it) return; it.repeats++; EP.Voice.say(it.rec ? 'es_sp' + EP.State.cur().cycle + '_' + it.idx : 'es_sp_tts', it.text.replace('{}', it.ans), { sub: false }); },
     hint() {
       if (st.phase !== 'play') return; const w = st.flakes.filter(f => !f.ok && !f.gone); if (w.length < 1 || st.flakes.filter(f => !f.gone).length <= 2) { EP.UI.toast('Ya quedan pocas opciones'); return; }
       const f = w[0]; f.gone = true; st.item.hints++; EP.Audio.sfx('pop'); EP.Fx.burst(f.x, f.y, { n: 12 }); EP.UI.toast('Pista: un copo menos'); st.streak = 0; this.upd();
@@ -71,12 +100,12 @@
       if (good) {
         st.streak++; st.best = Math.max(st.best, st.streak); const gain = 100 + (it.attempts === 1 ? 10 * Math.min(st.streak, 8) : 0) - it.hints * 30; st.pts += Math.max(20, gain); if (first) st.first++;
         EP.Audio.sfx('good', st.streak); EP.Fx.burst(st.px, GROUND - 30, { n: 26 }); EP.Fx.text(st.px, GROUND - 90, '¡' + EP.U.pick(['Bien', 'Genial', 'Eso es', 'Perfecto']) + '!', '#ffd166');
-        st.dom.sent.innerHTML = this.sentenceHTML(it, true); this.resolve(it, true);
+        st.dom.word.innerHTML = this.wordHTML(it, true); st.dom.sent.innerHTML = this.sentenceHTML(it, true); this.resolve(it, true);
         if (st.streak === 3 || st.streak === 6) EP.Voice.say('es_racha', D().chispa.racha); else if (Math.random() < .6) { const k = 'acierto' + (1 + Math.floor(Math.random() * 4)); EP.Voice.say('es_' + k, D().chispa[k]); }
         this.feedback(true, it); setTimeout(() => { if (st.phase === 'fb' && st.item === it && !st.waiting) this.next(); }, S().calm ? 5200 : 2600);
       } else {
         st.streak = 0; EP.Audio.sfx('soft'); EP.Fx.burst(st.px, GROUND - 30, { n: 10, colors: ['#ff9f1c', '#fff'] });
-        st.dom.sent.innerHTML = this.sentenceHTML(it, true); const final = it.attempts >= 2;
+        st.dom.word.innerHTML = this.wordHTML(it, true); st.dom.sent.innerHTML = this.sentenceHTML(it, true); const final = it.attempts >= 2;
         if (final) this.resolve(it, false); else { st.queue.splice(Math.min(st.queue.length, 2), 0, it); }
         { const k = 'error' + (1 + Math.floor(Math.random() * 3)); EP.Voice.say('es_' + k, D().chispa[k]); }
         this.feedback(false, it); st.waiting = true;
@@ -89,7 +118,7 @@
     },
     feedback(ok, it) {
       const msg = ok ? [h('b', null, '¡Muy bien! '), it.rule] : [h('b', null, 'Casi. '), 'Aquí va ', h('b', null, '«' + it.ans + '»'), '. ', it.rule];
-      const box = h('div', { class: 'fb ' + (ok ? 'ok' : 'no'), role: 'status', style: { left: '430px', top: '190px', width: '440px', zIndex: 4 } }, h('div', null, msg));
+      const box = h('div', { class: 'fb ' + (ok ? 'ok' : 'no'), role: 'status', style: { left: '380px', top: '300px', width: '520px', zIndex: 4 } }, h('div', null, msg));
       if (!ok) { st.waiting = true; box.appendChild(h('div', { style: { marginTop: '10px' } }, EP.UI.btn('Seguir ▶', { cls: 'sm green', def: true, onclick: () => { st.waiting = false; this.next(); } }))); setTimeout(() => { const b = box.querySelector('button'); b && b.focus && b.focus({ preventScroll: true }); }, 20); }
       st.fb = box; EP.UI.root().appendChild(box);
     },
@@ -111,18 +140,27 @@
       if (st.phase !== 'play' && st.phase !== 'fb') return; const I = EP.Input; const sp = 560;
       if (I.held.left) { st.px -= sp * dt; st.tx = st.px; } if (I.held.right) { st.px += sp * dt; st.tx = st.px; }
       st.px += (st.tx - st.px) * Math.min(1, dt * 14); st.px = EP.U.clamp(st.px, 90, 1190); st.tx = EP.U.clamp(st.tx, 90, 1190);
-      if (st.phase !== 'play') { st.flakes.forEach(f => { if (f.fade) f.y += 0; }); return; }
-      let alive = 0;
-      st.flakes.forEach(f => { if (f.gone) return; alive++; if (f.wait > 0) { f.wait -= dt; return; } f.y += f.vy * dt; f.ph += dt * 2; if (f.y > 520 && f.y < GROUND + 30 && Math.abs(f.x - st.px) < 66) this.catchFlake(f); else if (f.y > GROUND + 50) { f.gone = true; EP.Fx.burst(f.x, GROUND + 50, { n: 6, colors: ['#fff', '#8fd3ff'], g: 100 }); } });
+      if (st.phase !== 'play') return;
+      st.flakes.forEach(f => { if (f.gone || st.phase !== 'play') return; if (f.wait > 0) { f.wait -= dt; return; } f.y += f.vy * dt; f.ph += dt * 2; if (f.y > 520 && f.y < GROUND + 30 && Math.abs(f.x - st.px) < 66) this.catchFlake(f); else if (f.y > GROUND + 50) { f.gone = true; EP.Fx.burst(f.x, GROUND + 50, { n: 6, colors: ['#fff', '#8fd3ff'], g: 100 }); } });
       if (st.phase === 'play' && st.flakes.every(f => f.gone)) { // nada atrapado: la misma frase vuelve a caer sin penalización
-        st.item.timeouts = (st.item.timeouts || 0) + 1; EP.UI.toast('Sin prisa: vuelve a caer'); const it = st.item; const lanes = EP.U.shuffle(LANES).slice(0, it.opts.length);
-        st.flakes = it.opts.map((o, i) => ({ opt: o, x: lanes[i], y: 215, wait: i * 1.8, vy: (S().calm ? 34 : 52), c: COLS[i % 4], ph: 0, gone: false, ok: o === it.ans })); this.say();
+        st.item.timeouts = (st.item.timeouts || 0) + 1; EP.UI.toast('Sin prisa: vuelve a caer'); st.flakes = spawn(st.item, S().calm); this.say();
       }
     },
     draw(ctx) {
       const t = EP.Game.t, m = S().reduceMotion ? 0 : 1; ctx.drawImage(A.get('bg_spell'), 0, 0); EP.Fx.drawSnow(ctx);
       if (st.phase === 'play' || st.phase === 'fb') {
-        st.flakes.forEach(f => { if (f.gone || f.wait > 0) return; const ci = COLS.indexOf(f.c); ctx.save(); ctx.translate(f.x + Math.sin(f.ph) * 8 * m, f.y); ctx.globalAlpha = (f.fade ? .35 : 1) * Math.min(1, (f.y - 205) / 40) * (f.y > GROUND + 20 ? Math.max(0, 1 - (f.y - GROUND - 20) / 30) : 1); ctx.rotate(Math.sin(f.ph * .7) * .15 * m); ctx.scale(.95, .95); A.draw(ctx, 'flake', { c: f.c }, 0, 0, {}); ctx.fillStyle = f.c; ctx.font = (f.opt.length > 1 ? '40px' : '48px') + ' Lilita, Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(f.opt, 0, f.opt.length > 1 ? 14 : 17); ctx.restore(); });
+        st.flakes.forEach(f => {
+          if (f.gone || f.wait > 0) return;
+          const w = f.w, hh = 68, r = 20;
+          ctx.save(); ctx.translate(f.x + Math.sin(f.ph) * 6 * m, f.y);
+          ctx.globalAlpha = (f.fade ? .4 : 1) * (f.y > GROUND + 20 ? Math.max(0, 1 - (f.y - GROUND - 20) / 30) : 1);
+          ctx.rotate(Math.sin(f.ph * .7) * .06 * m);
+          A.draw(ctx, 'flake', { c: f.c }, 0, 0, {}); // copo de fondo; la etiqueta va encima
+          ctx.beginPath(); ctx.moveTo(-w / 2 + r, -hh / 2); ctx.arcTo(w / 2, -hh / 2, w / 2, hh / 2, r); ctx.arcTo(w / 2, hh / 2, -w / 2, hh / 2, r); ctx.arcTo(-w / 2, hh / 2, -w / 2, -hh / 2, r); ctx.arcTo(-w / 2, -hh / 2, w / 2, -hh / 2, r); ctx.closePath();
+          ctx.fillStyle = '#fffdf6'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = f.c; ctx.stroke();
+          ctx.fillStyle = '#23170b'; ctx.font = f.font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(f.opt, 0, 3);
+          ctx.restore();
+        });
         A.draw(ctx, 'baifo', { sack: true }, st.px, 560 + Math.sin(t * 8) * (EP.Input.held.left || EP.Input.held.right ? 2 : 0) * m, { s: 1.15, flip: false });
       } else { A.draw(ctx, 'baifo', { sack: true }, st.px || 640, 560, { s: 1.15 }); A.draw(ctx, 'chispa', { mood: 'happy' }, 1060, 380 + Math.sin(t * 1.4) * 8 * m, { s: 1 }); }
     }
