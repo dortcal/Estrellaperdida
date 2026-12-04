@@ -26,7 +26,7 @@
       });
       root.appendChild(h('div', { class: 'hud' }, h('div', { class: 'pill' }, 'Luces de la isla ', h('b', { class: 'lilita', style: { fontSize: '26px', color: '#ffd166' } }, total() + ' / 9')), h('div', { class: 'pill', style: { fontSize: 'calc(16px*var(--ts))' } }, 'Código: ' + cur.code)));
       root.appendChild(h('div', { class: 'abs', style: { left: '24px', bottom: '24px', display: 'flex', gap: '12px' } }, EP.UI.btn('Informe', { cls: 'ghost sm', onclick: () => EP.Game.go('report', { live: true }) }), EP.UI.btn('Inicio', { cls: 'ghost sm', onclick: () => EP.Game.go('title') })));
-      root.appendChild(h('div', { class: 'abs', style: { right: '24px', bottom: '24px' } }, h('div', { class: 'pill', style: { fontSize: 'calc(16px*var(--ts))', fontWeight: 500 } }, h('span', { class: 'key' }, '◀'), h('span', { class: 'key' }, '▶'), ' elegir · ', h('span', { class: 'key' }, 'ESPACIO'), ' entrar')));
+      root.appendChild(h('div', { class: 'abs', style: { right: '6px', bottom: '24px' } }, h('div', { class: 'pill', style: { fontSize: 'calc(16px*var(--ts))', fontWeight: 500 } }, h('span', { class: 'key' }, '◀'), h('span', { class: 'key' }, '▶'), ' elegir · ', h('span', { class: 'key' }, 'ESPACIO'), ' entrar')));
       EP.Input.menu = true; this.say(p);
       setTimeout(() => { const f = buttons[total() >= 6 && !cur.done && !cur.final ? 3 : 0]; f && f.focus(); }, 60);
     },
