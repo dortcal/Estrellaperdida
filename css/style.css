@@ -4,8 +4,8 @@
 @font-face{font-family:Lilita;src:url(../assets/fonts/lilita-one-latin-400-normal.woff2) format("woff2");font-display:swap}
 :root{--ts:1;--gold:#ffd166;--ink:#24124a;--navy:#0b1433}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#050a1c;overflow:hidden;font-family:Fredoka,system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
-#app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+html,body{margin:0;height:100%;background:#0b1433;overflow:hidden;font-family:Fredoka,system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+#app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#18275a 0%,#0b1433 55%,#070d24 100%)}
 #stage{position:relative;width:1280px;height:720px;flex:none;transform-origin:center center;background:var(--navy);overflow:hidden;border-radius:6px}
 #cv{position:absolute;inset:0;width:1280px;height:720px;display:block}
 #ui{position:absolute;inset:0;pointer-events:none}
@@ -41,7 +41,7 @@ button{font-family:inherit;cursor:pointer}
 #chrome button{width:64px;height:64px;border-radius:20px;border:2px solid rgba(255,255,255,.55);background:rgba(9,16,44,.8);display:grid;place-items:center;padding:0}
 #chrome button svg{width:30px;height:30px}
 #chrome button[hidden]{display:none}
-#pad{position:absolute;left:0;right:0;bottom:14px;display:none;justify-content:space-between;padding:0 30px;pointer-events:none;z-index:25}
+#pad{position:absolute;left:0;right:0;bottom:70px;display:none;justify-content:space-between;padding:0 30px;pointer-events:none;z-index:25}
 .pad-on body.playing #pad{display:flex}
 .padb{pointer-events:auto;width:104px;height:104px;border-radius:28px;border:3px solid rgba(255,255,255,.55);background:rgba(9,16,44,.72);color:#fff;font-size:46px;touch-action:none}
 .padb.act{width:150px;background:rgba(255,183,3,.85);color:#4a1d00;border-color:#fff}

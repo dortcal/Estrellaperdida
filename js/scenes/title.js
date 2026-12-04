@@ -16,6 +16,7 @@
         h('p', null, 'Ayuda a Chispa y a Baifito a recuperar la estrella que se tragó Brumo. Cada prueba da hasta 3 luces.'),
         h('p', null, h('span', { class: 'key' }, '◀'), ' ', h('span', { class: 'key' }, '▶'), ' mover · ', h('span', { class: 'key' }, 'ESPACIO'), ' o ', h('span', { class: 'key' }, 'ENTER'), ' lanzar / elegir.'),
         h('p', null, 'También puedes tocar o hacer clic en la pantalla, o usar los botones grandes. Funciona con Makey Makey (flechas + espacio).'),
+        h('p', null, 'Pantalla completa: en ordenador y Android, el botón de la esquina superior derecha. En iPhone o iPad, pulsa Compartir y «Añadir a pantalla de inicio»; así se abre sin barras del navegador.'),
         h('p', null, 'Equivocarse no pasa nada: el juego te explica la regla y vuelves a intentarlo. En Opciones hay modo tranquilo (sin prisa).')),
       EP.UI.btn('¡Entendido!', { def: true, cls: 'sm', onclick: () => EP.UI.closeModal() })));
   }
@@ -32,10 +33,10 @@
       EP.UI.add(col, btns);
       root.appendChild(h('div', { class: 'abs', style: { left: '18px', top: '14px', fontSize: '14px', color: 'rgba(255,255,255,.6)' } }, 'Prueba piloto · Primaria · Currículo de Canarias (LOMLOE)'));
       /* Pie de portada: autoría y licencia (CC BY-NC-ND 4.0). Insignia oficial desde licensebuttons.net; si no carga, queda el texto. */
-      root.appendChild(h('footer', { class: 'abs', style: { left: '50%', transform: 'translateX(-50%)', bottom: '8px', width: 'max-content', maxWidth: '96%', padding: '8px 16px', borderRadius: '12px', background: 'rgba(18,22,60,.82)', textAlign: 'center', color: '#fff', fontSize: '15px', lineHeight: 1.4 } },
-        h('div', { style: { fontWeight: 700, marginBottom: '4px' } }, 'Diseñado por David OZC · © David 2026 · Uso gratuito en centros educativos'),
-        h('a', { href: 'https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es', target: '_blank', rel: 'noopener', style: { display: 'inline-flex', alignItems: 'center', gap: '10px', color: '#fff', textDecoration: 'none' } },
-          h('img', { src: 'https://licensebuttons.net/l/by-nc-nd/4.0/88x31.png', alt: 'Licencia Creative Commons CC BY-NC-ND 4.0', width: '88', height: '31', style: { display: 'block' } }),
+      root.appendChild(h('footer', { class: 'abs', style: { left: '14px', bottom: '8px', width: 'max-content', maxWidth: '560px', padding: '6px 10px', borderRadius: '10px', background: 'rgba(18,22,60,.82)', textAlign: 'left', color: '#fff', fontSize: '12px', lineHeight: 1.3 } },
+        h('div', { style: { fontWeight: 700, marginBottom: '3px' } }, 'Diseñado por David OZC · © David 2026 · Uso gratuito en centros educativos'),
+        h('a', { href: 'https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es', target: '_blank', rel: 'noopener', style: { display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#fff', textDecoration: 'none' } },
+          h('img', { src: 'https://licensebuttons.net/l/by-nc-nd/4.0/88x31.png', alt: 'Licencia Creative Commons CC BY-NC-ND 4.0', width: '66', height: '23', style: { display: 'block' } }),
           h('span', { style: { textAlign: 'left' } }, 'Reconocimiento - NoComercial - SinObraDerivada 4.0 Internacional'))));
     },
     pickCycle() {

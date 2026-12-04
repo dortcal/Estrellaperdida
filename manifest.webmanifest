@@ -1,0 +1,20 @@
+{
+  "name": "La Estrella Perdida",
+  "short_name": "Estrella Perdida",
+  "description": "Videojuego educativo navideño para Primaria (Canarias)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b1433",
+  "theme_color": "#0b1433",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

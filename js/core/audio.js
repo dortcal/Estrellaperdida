@@ -63,7 +63,9 @@ EP.Audio = (function () {
     if (!started || !name) return; const tr = TRACKS[name]; idx = 0; nextT = ctx.currentTime + .15;
     const beat = 60 / tr.bpm;
     timer = setInterval(() => {
-      if (!ctx || ctx.state !== 'running') return;
+      if (!ctx) return;
+      if (ctx.state !== 'running') { wake(); return; }
+      if (nextT < ctx.currentTime - .25) nextT = ctx.currentTime + .05; /* tras una pausa del navegador, no tocar de golpe lo atrasado */
       while (nextT < ctx.currentTime + .6) {
         const [m, d] = tr.notes[idx]; const dur = d * beat;
         if (m) { const f = mtof(m + 12); tone(f, Math.min(1.6, dur * 1.8), 'sine', .5, nextT, null, musicG); tone(f * 2, .5, 'triangle', .12, nextT, null, musicG); if (idx % 6 === 0) tone(mtof(m - 12), dur * 2, 'sine', .22, nextT, null, musicG); }
@@ -71,6 +73,10 @@ EP.Audio = (function () {
       }
     }, 120);
   }
-  document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
+  /* Safari/iOS puede dejar el contexto en 'suspended' o 'interrupted' (llamada, bloqueo, cambio de app).
+     Se reanuda con cualquier gesto del usuario y al volver a la pestaña. */
+  function wake() { if (ctx && ctx.state !== 'running' && !document.hidden) { try { const p = ctx.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {} } }
+  ['pointerdown', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, wake, { capture: true, passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) { try { ctx.suspend(); } catch (e) {} } else wake(); });
   return { init, refresh, sfx, music, started: () => started };
 })();
