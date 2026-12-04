@@ -30,7 +30,13 @@
       if (cur) btns.appendChild(EP.UI.btn('Continuar partida · ' + cur.code, { cls: 'sm', onclick: () => EP.Game.go('map') }));
       btns.appendChild(h('div', { style: { display: 'flex', gap: '14px' } }, EP.UI.btn('Cómo se juega', { cls: 'ghost', onclick: help }), hist.length ? EP.UI.btn('Informes', { cls: 'ghost', onclick: () => EP.Game.go('report', { saved: 0 }) }) : null));
       EP.UI.add(col, btns);
-      root.appendChild(h('div', { class: 'abs', style: { left: '18px', bottom: '10px', fontSize: '14px', color: 'rgba(255,255,255,.6)' } }, 'Prueba piloto · Primaria · Currículo de Canarias (LOMLOE)'));
+      root.appendChild(h('div', { class: 'abs', style: { left: '18px', top: '14px', fontSize: '14px', color: 'rgba(255,255,255,.6)' } }, 'Prueba piloto · Primaria · Currículo de Canarias (LOMLOE)'));
+      /* Pie de portada: autoría y licencia (CC BY-NC-ND 4.0). Insignia oficial desde licensebuttons.net; si no carga, queda el texto. */
+      root.appendChild(h('footer', { class: 'abs', style: { left: '50%', transform: 'translateX(-50%)', bottom: '8px', width: 'max-content', maxWidth: '96%', padding: '8px 16px', borderRadius: '12px', background: 'rgba(18,22,60,.82)', textAlign: 'center', color: '#fff', fontSize: '15px', lineHeight: 1.4 } },
+        h('div', { style: { fontWeight: 700, marginBottom: '4px' } }, 'Diseñado por David OZC · © David 2026 · Uso gratuito en centros educativos'),
+        h('a', { href: 'https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es', target: '_blank', rel: 'noopener', style: { display: 'inline-flex', alignItems: 'center', gap: '10px', color: '#fff', textDecoration: 'none' } },
+          h('img', { src: 'https://licensebuttons.net/l/by-nc-nd/4.0/88x31.png', alt: 'Licencia Creative Commons CC BY-NC-ND 4.0', width: '88', height: '31', style: { display: 'block' } }),
+          h('span', { style: { textAlign: 'left' } }, 'Reconocimiento - NoComercial - SinObraDerivada 4.0 Internacional'))));
     },
     pickCycle() {
       EP.UI.clear(); const root = EP.UI.root();
