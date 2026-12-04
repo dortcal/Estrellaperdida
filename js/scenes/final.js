@@ -75,7 +75,7 @@
       show(); setTimeout(() => say(false), 500);
     },
     finish() {
-      const lights = st.first >= 3 ? 3 : st.first === 2 ? 2 : 1; ST().cur().final = { lights, first: st.first, solved: st.solved }; ST().endRun('final', { lights, first: st.first, n: 3, ms: Date.now() - st.t0, ornaments: ['star-yellow'] }); EP.Game.go('win');
+      const lights = st.first >= 3 ? 3 : st.first === 2 ? 2 : 1; ST().cur().final = { lights, first: st.first, solved: st.solved }; ST().endRun('final', { lights, first: st.first, n: 3, ms: Date.now() - st.t0, ornaments: ['star-yellow'] }); EP.Video.then('final', () => EP.Game.go('win'));
     },
     abort() { EP.Game.go('map'); }, exit() { EP.Voice.stop(); },
     update(dt) { if (!st) return; st.glow += (st.target - st.glow) * Math.min(1, dt * 2); },

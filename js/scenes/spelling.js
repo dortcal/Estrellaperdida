@@ -99,11 +99,11 @@
       EP.State.endRun('spell', { lights, first, n, pts: st.pts, best: st.best, ms: Date.now() - st.t0, ornaments: ['bell-red'] });
       EP.Audio.sfx('light'); EP.Fx.confetti(60); EP.Voice.say('es_luz' + lights, D().chispa['luz' + lights]);
       const miss = [...new Map(st.missed.map(m => [m.rule, m])).values()].slice(0, 3);
-      EP.UI.add(h('div', { class: 'panel abs center', style: { top: '50px', width: '860px', textAlign: 'center' } },
+      EP.Video.then('fase_ortografia', () => EP.UI.add(h('div', { class: 'panel abs center', style: { top: '50px', width: '860px', textAlign: 'center' } },
         h('div', { class: 'lilita', style: { fontSize: '56px', color: '#ffd166' } }, '¡Prueba superada!'), h('div', { style: { display: 'flex', justifyContent: 'center', margin: '8px 0' }, html: Array.from({ length: 3 }, (_, i) => EP.UI.bulb(i < lights).replace('width="26" height="32"', 'width="74" height="92"')).join('') }),
         h('div', { style: { fontSize: 'calc(24px*var(--ts))', fontWeight: 600 } }, `${first} de ${n} palabras a la primera · mejor racha ×${st.best} · ${st.pts} puntos`),
         miss.length ? h('div', { style: { textAlign: 'left', margin: '14px 0 0', fontSize: 'calc(19px*var(--ts))', lineHeight: 1.35 } }, h('b', { style: { color: '#ffd166' } }, 'Para recordar:'), h('ul', { style: { margin: '6px 0 0 20px', padding: 0 } }, miss.map(m => h('li', null, m.rule)))) : h('div', { style: { marginTop: '12px', fontSize: 'calc(20px*var(--ts))' } }, '¡Ninguna palabra se te ha resistido!'),
-        h('div', { style: { display: 'flex', gap: '16px', justifyContent: 'center', marginTop: '18px' } }, EP.UI.btn('Mejorar luces ↻', { cls: 'ghost', onclick: () => EP.Game.go('spelling') }), EP.UI.btn('Volver al mapa ▶', { cls: 'red', def: true, onclick: () => EP.Game.go('map') }))));
+        h('div', { style: { display: 'flex', gap: '16px', justifyContent: 'center', marginTop: '18px' } }, EP.UI.btn('Mejorar luces ↻', { cls: 'ghost', onclick: () => EP.Game.go('spelling') }), EP.UI.btn('Volver al mapa ▶', { cls: 'red', def: true, onclick: () => EP.Game.go('map') })))));
     },
     abort() { removeEventListener('keydown', this.keyH); EP.Game.go('map'); },
     exit() { removeEventListener('keydown', this.keyH); },
