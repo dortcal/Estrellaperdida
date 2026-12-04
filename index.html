@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La Estrella Perdida · Navidad en Canarias</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="Videojuego educativo navideño para Educación Primaria (Canarias): ortografía, matemáticas e inglés.">
+<meta name="theme-color" content="#0b1433">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-60 -60 120 120%27%3E%3Cpolygon points=%270,-52 15,-16 52,-16 22,8 33,46 0,24 -33,46 -22,8 -52,-16 -15,-16%27 fill=%27%23ffd23f%27 stroke=%27%23ff9f1c%27 stroke-width=%278%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<noscript><p style="color:#fff;padding:2em;font:20px sans-serif">Este juego necesita JavaScript activado.</p></noscript>
+<div id="app">
+  <div id="stage" role="application" aria-label="La Estrella Perdida">
+    <canvas id="cv" width="1280" height="720" aria-hidden="true"></canvas>
+    <div id="ui"></div>
+    <div id="sub" aria-live="polite"></div>
+    <div id="chrome"></div>
+    <div id="pad" aria-label="Controles en pantalla">
+      <button class="padb" data-pad="left" aria-label="Izquierda">◀</button>
+      <button class="padb act" data-pad="action" aria-label="Acción">●</button>
+      <button class="padb" data-pad="right" aria-label="Derecha">▶</button>
+    </div>
+    <div id="loading"><div class="ld-star"></div><div id="ldtxt">Encendiendo las luces…</div></div>
+  </div>
+</div>
+<script src="data/curriculum.js"></script>
+<script src="data/spelling.js"></script>
+<script src="data/math.js"></script>
+<script src="data/english.js"></script>
+<script src="data/videos.js"></script>
+<script src="data/voices_manifest.js" onerror="void 0"></script>
+<script src="js/core/util.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/art.js"></script>
+<script src="js/core/audio.js"></script>
+<script src="js/core/voice.js"></script>
+<script src="js/core/input.js"></script>
+<script src="js/core/ui.js"></script>
+<script src="js/core/fx.js"></script>
+<script src="js/scenes/title.js"></script>
+<script src="js/scenes/map.js"></script>
+<script src="js/scenes/spelling.js"></script>
+<script src="js/scenes/math.js"></script>
+<script src="js/scenes/english.js"></script>
+<script src="js/scenes/final.js"></script>
+<script src="js/scenes/win.js"></script>
+<script src="js/scenes/report.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

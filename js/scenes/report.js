@@ -1,0 +1,62 @@
+/* Informe para el profesorado: niveles por criterio (solo con evidencia suficiente), errores, recomendaciones, trazabilidad, exportación */
+(function () {
+  const { h, esc } = EP.U, D = () => EP.DATA, ST = () => EP.State;
+  const ST_NAME = { spell: 'Buzón de las Cartas', math: 'Batalla de Nieve', english: 'Mercadillo (Decorate the tree)', final: 'Cumbre del Teide (reto final)' };
+  const TRACE = [
+    ['LCL 9.1', 'Buzón de las Cartas (atrapar copos de letras)', 'Atrapa la grafía correcta de cada palabra con el saco de Baifito', 'Ítem, categoría ortográfica, intentos, ayudas, acierto', '% de ítems acertados a la primera (n ≥ 10)'],
+    ['LCL 5.1', 'Reto final: carta con dos faltas', 'Localiza una palabra mal escrita y elige la grafía correcta', 'Falta corregida, intentos al elegir, falsas alarmas', 'Faltas corregidas / falsas alarmas (PARCIAL: no hay redacción)'],
+    ['MAT 2.2', 'Batalla de Nieve (ítems de problema)', 'Lanza la bola al muñeco con el resultado correcto de un problema', 'Ítem, tipo (problema/cálculo), intentos, ayudas', '% de problemas acertados a la primera (n ≥ 10)'],
+    ['MAT 2.1', 'Reto final: elegir la operación', 'Elige entre tres operaciones la que resuelve el problema', 'Intentos hasta acertar', 'Elección correcta a la primera (PARCIAL: 1 solo ítem)'],
+    ['LE 1.1', 'Mercadillo + reto final en inglés', 'Escucha una instrucción y elige/cuelga el adorno (y lugar) correcto', 'Acierto, intentos, repeticiones, uso de subtítulos', '% de instrucciones ejecutadas a la primera (n ≥ 10)'],
+    ['LE 1.2', 'Botones REPEAT, Slowly y subtítulos', 'Decide repetir o ralentizar el audio o mostrar el texto', 'Número de repeticiones y uso de apoyos', 'Descriptivo (evidencia indirecta; no se valora con nivel)']
+  ];
+  const fmtT = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ' min ' + (s % 60) + ' s'; };
+  const lvl = l => h('span', { class: 'lvl', style: { background: l.color } }, l.name);
+  function csv(c) {
+    const cols = ['codigo', 'ciclo', 'prueba', 'criterio', 'item', 'categoria', 'tipo', 'acierto', 'intentos', 'ayudas', 'repeticiones', 'ms', 'falsas_alarmas'];
+    const rows = c.log.map(e => [c.code, c.cycle, e.st, e.crit, e.id, e.cat || '', e.kind || '', e.ok ? 1 : 0, e.tries || 0, e.hints || 0, e.repeats || 0, e.ms || 0, e.fa || 0]);
+    return '﻿' + [cols].concat(rows).map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\n');
+  }
+  function recs(c, sum) {
+    const out = [], err = ST().errorsByCat(c.log);
+    const sp = err.filter(e => e.st === 'spell').slice(0, 2); sp.forEach(e => out.push('Ortografía: reforzar «' + e.cat + '» (' + e.n + ' ítems con error o más de un intento). Trabajar la regla con ejemplos y contraejemplos.'));
+    const ma = c.log.filter(e => e.crit === 'MAT 2.2' && !(e.ok && e.tries === 1)); if (ma.length) out.push('Matemáticas: ' + ma.length + ' problemas no acertados a la primera. Practicar a identificar la operación (juntar, quitar, grupos iguales, repartir) antes de calcular.');
+    const ca = c.log.filter(e => e.crit === 'CALC' && !(e.ok && e.tries === 1)); if (ca.length) out.push('Cálculo: ' + ca.length + ' operaciones con error o ayuda. Revisar la tabla o estrategia de cálculo implicada.');
+    const le = sum['LE 1.1']; if (le.n && le.pctFirst < 70) out.push('Inglés: comprensión oral con apoyo. Practicar vocabulario de objetos, colores y lugares con instrucciones breves y apoyo visual.');
+    if (sum['LE 1.2'].repeats > 6) out.push('Inglés: el alumno recurre mucho a repetir el audio; es una buena estrategia, pero conviene ir reduciéndola con apoyos graduales.');
+    if (!out.length) out.push('No se detectan dificultades destacadas en lo observado. Contrastar con otras evidencias de aula.');
+    return out;
+  }
+  EP.Scenes.report = {
+    enter(p) {
+      p = p || {}; const store = ST().store(); let c = p.live && ST().cur() ? ST().cur() : (store.sessions[p.saved || 0] || ST().cur()); const root = EP.UI.root(); EP.UI.showPause(false); EP.Input.menu = true; EP.Input.set({});
+      const back = () => EP.Game.go(p.live ? 'map' : 'title');
+      if (!c) { EP.UI.add(h('div', { class: 'panel abs center', style: { top: '200px' } }, 'Todavía no hay partidas guardadas.'), EP.UI.btn('Volver', { cls: 'red', def: true, onclick: back })); return; }
+      const sum = ST().summarize(c.log), box = h('div', { class: 'panel reportbox' });
+      box.appendChild(h('h2', { style: { marginTop: 0 } }, 'La Estrella Perdida · Informe de sesión'));
+      box.appendChild(h('div', null, h('b', null, 'Código anónimo: '), c.code, ' · ', h('b', null, 'Ciclo: '), D().cycles[c.cycle].name + ' (' + D().cycles[c.cycle].cursos + ')', ' · ', h('b', null, 'Áreas: '), 'Matemáticas, Lengua Castellana y Literatura, Inglés', ' · ', new Date(c.created).toLocaleString('es-ES'), c.done ? ' · Partida completada' : ' · Partida en curso'));
+      const L = c.lights || {}; box.appendChild(h('div', { style: { margin: '8px 0' } }, `Luces: Ortografía ${L.spell || 0}/3 · Matemáticas ${L.math || 0}/3 · Inglés ${L.english || 0}/3 · Reto final ${(c.final && c.final.lights) || 0}/3`));
+      box.appendChild(h('div', { class: 'note' }, 'Los niveles se calculan solo con el porcentaje de aciertos a la primera sin ayudas y requieren al menos ' + D().MIN_EVIDENCE + ' ítems. Una partida de juego aporta evidencia orientativa: no sustituye a la evaluación del criterio completo.'));
+      box.appendChild(h('h2', null, 'Criterios de evaluación observados'));
+      const tb = h('table', { class: 'rep' }, h('tr', null, ['Criterio', 'Qué observa el juego', 'Ítems', '1.er intento', 'Resultado'].map(x => h('th', null, x))));
+      EP.State.CRITS.concat(['CALC']).forEach(k => { const s = sum[k], cr = D().criteria[k]; if (k === 'CALC') { tb.appendChild(h('tr', null, h('td', null, h('b', null, 'Cálculo')), h('td', null, 'Operaciones de cálculo (no son un criterio; ver MAT 2.2 para problemas).'), h('td', null, s.n), h('td', null, s.n ? s.pctFirst + ' %' : '–'), h('td', null, s.n ? 'Descriptivo' : 'Sin evidencia'))); return; }
+        let res; if (s.status === 'sin-evidencia') res = 'Sin evidencia en esta partida'; else if (s.status === 'insuficiente') res = h('span', null, 'Evidencia insuficiente (', s.n, ' < ', D().MIN_EVIDENCE, ')'); else if (s.status === 'descriptivo') res = 'Descriptivo: ' + s.repeats + ' repeticiones/apoyos'; else res = lvl(s.level);
+        tb.appendChild(h('tr', null, h('td', null, h('b', null, k), h('div', { style: { fontSize: '14px' } }, cr.area)), h('td', null, h('div', null, cr.title), h('div', { style: { fontSize: '14px', opacity: .85 } }, cr.evidence)), h('td', null, s.n), h('td', null, s.n ? s.pctFirst + ' % (' + s.first + '/' + s.n + ')' : '–'), h('td', null, res))); });
+      box.appendChild(tb);
+      box.appendChild(h('div', { class: 'note' }, 'Criterios trabajados ≠ criterios con evidencia ≠ criterios dominados. Ningún criterio se declara «dominado» a partir de esta sola partida.'));
+      const err = ST().errorsByCat(c.log); box.appendChild(h('h2', null, 'Errores y dificultades detectadas'));
+      box.appendChild(err.length ? h('ul', null, err.slice(0, 8).map(e => h('li', null, (ST_NAME[e.st] || e.st) + ' — ' + e.cat + ': ' + e.n)) ) : h('div', null, 'No se registraron errores ni segundos intentos.'));
+      box.appendChild(h('h2', null, 'Recomendaciones de refuerzo')); box.appendChild(h('ul', null, recs(c, sum).map(r => h('li', null, r))));
+      box.appendChild(h('h2', null, 'Intentos y evolución')); const at = h('table', { class: 'rep' }, h('tr', null, ['Prueba', 'Intento', '1.er intento', 'Luces', 'Puntos', 'Tiempo'].map(x => h('th', null, x))));
+      (c.runLog || []).forEach(r => at.appendChild(h('tr', null, h('td', null, ST_NAME[r.st] || r.st), h('td', null, r.run), h('td', null, (r.first != null ? r.first : '–') + (r.n ? ' / ' + r.n : '')), h('td', null, r.lights != null ? r.lights : '–'), h('td', null, r.pts != null ? r.pts : '–'), h('td', null, r.ms ? fmtT(r.ms) : '–'))));
+      box.appendChild(c.runLog && c.runLog.length ? at : h('div', null, 'Aún no se ha terminado ninguna prueba.'));
+      if (store.sessions.length > 1) { box.appendChild(h('h2', null, 'Sesiones guardadas en este navegador')); box.appendChild(h('table', { class: 'rep' }, h('tr', null, ['Código', 'Ciclo', 'Fecha', 'Luces', ''].map(x => h('th', null, x))), store.sessions.map((s, i) => h('tr', null, h('td', null, s.code), h('td', null, D().cycles[s.cycle].name), h('td', null, new Date(s.created).toLocaleDateString('es-ES')), h('td', null, (s.lights.spell + s.lights.math + s.lights.english) + ' + ' + ((s.final && s.final.lights) || 0)), h('td', { class: 'noprint' }, EP.UI.btn('Ver', { cls: 'ghost sm', onclick: () => EP.Game.go('report', { saved: i }) })))))); }
+      box.appendChild(h('h2', null, 'Matriz de trazabilidad')); box.appendChild(h('table', { class: 'rep' }, h('tr', null, ['Criterio', 'Mecánica del juego', 'Acción observable', 'Evidencia recogida', 'Indicador de logro'].map(x => h('th', null, x))), TRACE.map(r => h('tr', null, r.map((x, i) => h('td', null, i === 0 ? h('b', null, x) : x))))));
+      box.appendChild(h('div', { class: 'note' }, 'Datos tratados de forma anónima y guardados solo en este navegador (almacenamiento local). Referencia curricular: Decreto 211/2022 (Canarias); los resúmenes de criterios son paráfrasis: consulta el texto oficial para documentos institucionales.'));
+      root.appendChild(box);
+      const dl = (name, text, type) => EP.U.download(name + '.' + (type === 'json' ? 'json' : 'csv'), text, type === 'json' ? 'application/json' : 'text/csv;charset=utf-8');
+      root.appendChild(h('div', { class: 'abs noprint', style: { left: '40px', top: '14px', display: 'flex', gap: '10px' } }, EP.UI.btn('◀ Volver', { cls: 'red sm', def: true, onclick: back }), EP.UI.btn('Imprimir', { cls: 'ghost sm', onclick: () => window.print() }), EP.UI.btn('CSV', { cls: 'ghost sm', onclick: () => dl(c.code, csv(c), 'csv') }), EP.UI.btn('JSON', { cls: 'ghost sm', onclick: () => dl(c.code, JSON.stringify({ sesion: c, resumen: sum }, null, 1), 'json') })));
+    },
+    draw(ctx) { ctx.fillStyle = '#0d1b4a'; ctx.fillRect(0, 0, 1280, 720); }
+  };
+})();
