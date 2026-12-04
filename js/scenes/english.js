@@ -1,7 +1,7 @@
 /* Prueba 3 · Inglés · «Decorate the tree»: Ginger dice qué adorno colgar (y dónde); Chispa lo recoge de la cinta y lo cuelga */
 (function () {
   const { h } = EP.U, A = EP.Art, D = () => EP.DATA, S = () => EP.State.S(), M = () => EP.DATA.enMeta;
-  const BELT_Y = 650, TREE = { x: 520, y: 575 }, SPOTS = {
+  const BELT_X0 = 170, BELT_X1 = 1110, BELT_P = 7 * 190, BELT_Y = 650, TREE = { x: 520, y: 575 }, SPOTS = {
     left: { x: 415, y: 440, lab: 'left branch' }, top: { x: 520, y: 300, lab: 'top of the tree' }, under: { x: 520, y: 596, lab: 'under the tree' }, right: { x: 625, y: 440, lab: 'right branch' }, snowman: { x: 800, y: 585, lab: 'next to the snowman' } };
   const ORDER = ['left', 'top', 'under', 'right', 'snowman'];
   let st;
@@ -16,7 +16,7 @@
     EP.U.shuffle(COLORS.filter(c => c !== target.color)).slice(0, 2).forEach(c => add({ obj: target.obj, color: c }));
     EP.U.shuffle(OBJECTS.filter(o => o !== target.obj)).slice(0, 2).forEach(o => add({ obj: o, color: target.color }));
     let g = 0; while (set.length < 7 && g++ < 30) add({ obj: EP.U.pick(OBJECTS), color: EP.U.pick(COLORS) });
-    return EP.U.shuffle(set).map((o, i) => Object.assign({ x: 120 + i * 190, sx: 120 + i * 190, ok: key(o) === key(target) }, o));
+    return EP.U.shuffle(set).map((o, i) => Object.assign({ x: BELT_X0 + 40 + i * 190, sx: BELT_X0 + 40 + i * 190, ok: key(o) === key(target) }, o));
   }
   const nameOf = o => o.color + ' ' + M().OBJ_NAME[o.obj];
   const E = {
@@ -76,14 +76,14 @@
     speak(slow) { const it = st.item; EP.Voice.say('en_' + it.id, it.say, { lang: 'en', slow, sub: false }); },
     repeat(slow) { if (!['pick', 'place'].includes(st.phase)) return; st.rep++; if (slow) st.slow++; EP.Audio.sfx('click'); this.speak(slow); },
     tap(p) {
-      if (st.phase === 'pick') { const o = st.belt.find(o => Math.abs(p.x - o.sx) < 62 && p.y > 580); if (o) { st.tx = o.sx; st.cx = o.sx; this.grab(); } else st.tx = p.x; }
+      if (st.phase === 'pick') { const o = st.belt.find(o => Math.abs(p.x - o.sx) < 62 && p.y > 580 && o.sx > BELT_X0 - 20 && o.sx < BELT_X1 + 20); if (o) { st.tx = o.sx; st.cx = o.sx; this.grab(); } else st.tx = p.x; }
       else if (st.phase === 'place') { const k = ORDER.findIndex(n => this.spots().includes(n) && Math.hypot(p.x - SPOTS[n].x, p.y - SPOTS[n].y) < 70); if (k >= 0) { st.spot = this.spots().indexOf(ORDER[k]); this.put(); } }
     },
     spots() { return EP.State.cur().cycle === 1 ? [] : ORDER; },
     moveSpot(d) { const n = this.spots().length; st.spot = (st.spot + d + n) % n; EP.Audio.sfx('tick'); },
     onAction() { if (st.phase === 'pick') this.grab(); else if (st.phase === 'place') this.put(); },
     grab() {
-      const o = st.belt.filter(o => !o.gone).sort((a, b) => Math.abs(a.sx - st.cx) - Math.abs(b.sx - st.cx))[0];
+      const o = st.belt.filter(o => !o.gone && o.sx > BELT_X0 - 30 && o.sx < BELT_X1 + 30).sort((a, b) => Math.abs(a.sx - st.cx) - Math.abs(b.sx - st.cx))[0];
       if (!o || Math.abs(o.sx - st.cx) > 64) { EP.Audio.sfx('miss'); return; }
       EP.Audio.sfx('grab'); const good = o.ok; st.picked = o; o.gone = true;
       if (!good) { this.wrongBeat('pick', o); return; }
@@ -135,8 +135,8 @@
     update(dt) {
       if (!st) return; const I = EP.Input, calm = S().calm, cyc = EP.State.cur() ? EP.State.cur().cycle : 2;
       if (['pick', 'place', 'anim', 'wait'].includes(st.phase) || st.phase === 'intro') {
-        if (st.phase === 'pick' || st.phase === 'place') { if (st.phase === 'pick') { if (I.held.left) { st.cx -= 520 * dt; st.tx = st.cx; } if (I.held.right) { st.cx += 520 * dt; st.tx = st.cx; } } st.cx += (st.tx - st.cx) * Math.min(1, dt * 12); st.cx = EP.U.clamp(st.cx, 60, 1220); st.tx = EP.U.clamp(st.tx, 60, 1220); }
-        const v = (calm ? 30 : [0, 42, 56, 70][cyc]) * dt; st.belt.forEach(o => { if (st.phase === 'pick' || st.phase === 'place') o.x -= v; if (o.x < -80) { o.x += 7 * 190; o.gone = false; } o.sx = o.x; });
+        if (st.phase === 'pick' || st.phase === 'place') { if (st.phase === 'pick') { if (I.held.left) { st.cx -= 520 * dt; st.tx = st.cx; } if (I.held.right) { st.cx += 520 * dt; st.tx = st.cx; } } st.cx += (st.tx - st.cx) * Math.min(1, dt * 12); st.cx = EP.U.clamp(st.cx, BELT_X0 + 20, BELT_X1 - 20); st.tx = EP.U.clamp(st.tx, BELT_X0 + 20, BELT_X1 - 20); }
+        const v = (calm ? 30 : [0, 42, 56, 70][cyc]) * dt; st.belt.forEach(o => { if (st.phase === 'pick' || st.phase === 'place') o.x -= v; if (o.x < BELT_X0 - 70) { o.x += BELT_P; o.gone = false; } o.sx = o.x; });
       }
       if (st.anim) { const a = st.anim; a.t += dt / .7; if (a.t >= 1) this.afterHang(); }
     },
@@ -148,8 +148,8 @@
       const cyc = EP.State.cur() ? EP.State.cur().cycle : 2, play = ['pick', 'place', 'anim', 'wait'].includes(st.phase);
       if (!play) { A.draw(ctx, 'chispa', { mood: 'happy' }, st.cx || 640, 585, { s: .8 }); return; }
       // cinta transportadora
-      ctx.fillStyle = '#3a2a18'; ctx.fillRect(0, BELT_Y + 40, 1280, 14); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(0, BELT_Y - 50, 1280, 98); for (let x = -((t * 60) % 40); x < 1280; x += 40) { ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.fillRect(x, BELT_Y + 40, 18, 14); }
-      st.belt.forEach(o => { if (o.gone) return; const pulse = st.hint && o.ok && st.phase === 'pick' ? 1 + Math.sin(t * 8) * .12 : 1; A.draw(ctx, 'o_' + o.obj, { c: o.color }, o.sx, BELT_Y - 4, { s: 1.0 * pulse }); if (S().subtitles) { ctx.font = '600 15px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.7)'; const lab = nameOf(o); ctx.strokeText(lab, o.sx, BELT_Y + 40); ctx.fillText(lab, o.sx, BELT_Y + 40); } });
+      ctx.save(); ctx.beginPath(); ctx.rect(BELT_X0, BELT_Y - 60, BELT_X1 - BELT_X0, 130); ctx.clip(); ctx.fillStyle = '#3a2a18'; ctx.fillRect(BELT_X0, BELT_Y + 40, BELT_X1 - BELT_X0, 14); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(BELT_X0, BELT_Y - 50, BELT_X1 - BELT_X0, 98); for (let x = BELT_X0 - ((t * 60) % 40); x < BELT_X1; x += 40) { ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.fillRect(x, BELT_Y + 40, 18, 14); }
+      st.belt.forEach(o => { if (o.gone) return; const pulse = st.hint && o.ok && st.phase === 'pick' ? 1 + Math.sin(t * 8) * .12 : 1; A.draw(ctx, 'o_' + o.obj, { c: o.color }, o.sx, BELT_Y - 4, { s: 1.0 * pulse }); if (S().subtitles) { ctx.font = '600 15px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.7)'; const lab = nameOf(o); ctx.strokeText(lab, o.sx, BELT_Y + 40); ctx.fillText(lab, o.sx, BELT_Y + 40); } }); ctx.restore();
       // puntos de colgado
       if (st.phase === 'place') { this.spots().forEach((n, i) => { const sp = SPOTS[n], on = i === st.spot, hint = st.hint && n === st.cur.place; ctx.strokeStyle = on ? '#ffd166' : 'rgba(255,255,255,.7)'; ctx.lineWidth = on ? 6 : 3; ctx.setLineDash(on ? [] : [6, 8]); ctx.beginPath(); ctx.arc(sp.x, sp.y, 38 + (on || hint ? Math.sin(t * 6) * 4 : 0), 0, 6.3); ctx.stroke(); ctx.setLineDash([]); if (on || S().subtitles) { ctx.font = '600 16px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.fillStyle = on ? '#ffd166' : '#fff'; const yy = sp.y + (n === 'top' ? -50 : 62); ctx.strokeText(sp.lab, sp.x, yy); ctx.fillText(sp.lab, sp.x, yy); } }); }
       // Chispa lleva el adorno

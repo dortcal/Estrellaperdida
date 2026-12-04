@@ -1,7 +1,7 @@
 /* Prueba 2 · Matemáticas · «Batalla de nieve»: lanza la bola de nieve al muñeco con el resultado correcto */
 (function () {
   const { h } = EP.U, A = EP.Art, D = () => EP.DATA, S = () => EP.State.S();
-  const LANES = [190, 450, 710, 970], LANES3 = [260, 640, 1020], BASE_Y = 478, SHOOT_Y = 628;
+  const LANES = [250, 490, 790, 1030], LANES3 = [300, 640, 980], BASE_Y = 478, SHOOT_Y = 628;
   let st;
   // Partida: 10 ítems del banco (data/math.js), sin enunciados repetidos y con al menos 3 problemas (MAT 2.2)
   function makeItems(cycle) {
@@ -130,7 +130,7 @@
     update(dt) {
       if (!st || !['play', 'fb'].includes(st.phase)) return; const I = EP.Input, sp = 620;
       if (I.held.left) { st.px -= sp * dt; st.tx = st.px; } if (I.held.right) { st.px += sp * dt; st.tx = st.px; }
-      st.px += (st.tx - st.px) * Math.min(1, dt * 14); st.px = EP.U.clamp(st.px, 90, 1190); st.tx = EP.U.clamp(st.tx, 90, 1190);
+      st.px += (st.tx - st.px) * Math.min(1, dt * 14); st.px = EP.U.clamp(st.px, 200, 1080); st.tx = EP.U.clamp(st.tx, 200, 1080);
       st.men.forEach(m => { m.ph += dt * 1.6; if (m.hit > 0) m.hit = Math.max(0, m.hit - dt * .8); if (m.pop > 0) m.pop += dt; });
       if (st.ball) { const b = st.ball; b.t += dt / .32; b.y = EP.U.lerp(SHOOT_Y - 70, 440, Math.min(1, b.t)) - Math.sin(Math.min(1, b.t) * Math.PI) * 40; b.x = EP.U.lerp(st.px + 28, b.tx, Math.min(1, b.t)); if (b.t >= 1) this.land(); }
     },

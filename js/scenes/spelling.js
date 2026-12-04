@@ -1,7 +1,7 @@
 /* Prueba 1 · Lengua · «Copos de letras»: Baifito atrapa en su saco el copo con la letra correcta */
 (function () {
   const { h } = EP.U, A = EP.Art, D = () => EP.DATA, S = () => EP.State.S();
-  const TOTAL = 10, LANES = [180, 340, 500, 660, 820, 980], GROUND = 585, SPAWN_Y = 290;
+  const TOTAL = 10, LANES = [240, 400, 560, 720, 880, 1040], GROUND = 585, SPAWN_Y = 290;
   const COLS = ['#1d6fd1', '#e63946', '#2a9d5c', '#8338ec'];
   const MEAS = document.createElement('canvas').getContext('2d');
   let st;
@@ -139,7 +139,7 @@
     update(dt) {
       if (st.phase !== 'play' && st.phase !== 'fb') return; const I = EP.Input; const sp = 560;
       if (I.held.left) { st.px -= sp * dt; st.tx = st.px; } if (I.held.right) { st.px += sp * dt; st.tx = st.px; }
-      st.px += (st.tx - st.px) * Math.min(1, dt * 14); st.px = EP.U.clamp(st.px, 90, 1190); st.tx = EP.U.clamp(st.tx, 90, 1190);
+      st.px += (st.tx - st.px) * Math.min(1, dt * 14); st.px = EP.U.clamp(st.px, 200, 1080); st.tx = EP.U.clamp(st.tx, 200, 1080);
       if (st.phase !== 'play') return;
       st.flakes.forEach(f => { if (f.gone || st.phase !== 'play') return; if (f.wait > 0) { f.wait -= dt; return; } f.y += f.vy * dt; f.ph += dt * 2; if (f.y > 520 && f.y < GROUND + 30 && Math.abs(f.x - st.px) < 66) this.catchFlake(f); else if (f.y > GROUND + 50) { f.gone = true; EP.Fx.burst(f.x, GROUND + 50, { n: 6, colors: ['#fff', '#8fd3ff'], g: 100 }); } });
       if (st.phase === 'play' && st.flakes.every(f => f.gone)) { // nada atrapado: la misma frase vuelve a caer sin penalización
