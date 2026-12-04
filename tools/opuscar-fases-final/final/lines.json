@@ -1,0 +1,34 @@
+[
+ {
+  "id": "v1",
+  "t": 0.7,
+  "text": "Las tres luces ya brillan. Ahora, a la cumbre.",
+  "voice": "ef_dora",
+  "speed": 0.9,
+  "lang": "es"
+ },
+ {
+  "id": "v2",
+  "t": 5.2,
+  "text": "Chispa sube hasta lo alto del Teide.",
+  "voice": "ef_dora",
+  "speed": 0.9,
+  "lang": "es"
+ },
+ {
+  "id": "v3",
+  "t": 15.4,
+  "text": "Y la estrella vuelve al cielo.",
+  "voice": "ef_dora",
+  "speed": 0.9,
+  "lang": "es"
+ },
+ {
+  "id": "v4",
+  "t": 19.6,
+  "text": "Ya llegan los Reyes Magos.",
+  "voice": "ef_dora",
+  "speed": 0.9,
+  "lang": "es"
+ }
+]
