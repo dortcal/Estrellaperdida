@@ -165,244 +165,364 @@
   "text": "The tree looks amazing. Merry Christmas!"
  },
  {
-  "name": "en_en1-01",
+  "name": "en_ev1-01",
   "lang": "en",
   "text": "Hang the white ball on the tree."
  },
  {
-  "name": "en_en1-01_slow",
+  "name": "en_ev1-01_slow",
   "lang": "en",
   "text": "Hang the white ball on the tree."
  },
  {
-  "name": "en_en1-02",
+  "name": "en_ev1-02",
   "lang": "en",
-  "text": "Give me the yellow ball, please."
+  "text": "Can you grab the yellow ball, please?"
  },
  {
-  "name": "en_en1-02_slow",
+  "name": "en_ev1-02_slow",
   "lang": "en",
-  "text": "Give me the yellow ball, please."
+  "text": "Can you grab the yellow ball, please?"
  },
  {
-  "name": "en_en1-03",
+  "name": "en_ev1-03",
   "lang": "en",
-  "text": "Take the purple ball."
+  "text": "Ginger needs the purple ball. Take it!"
  },
  {
-  "name": "en_en1-03_slow",
+  "name": "en_ev1-03_slow",
   "lang": "en",
-  "text": "Take the purple ball."
+  "text": "Ginger needs the purple ball. Take it!"
  },
  {
-  "name": "en_en1-04",
+  "name": "en_ev1-04",
   "lang": "en",
-  "text": "Pick the yellow star."
+  "text": "Oh, I need the yellow star for the tree!"
  },
  {
-  "name": "en_en1-04_slow",
+  "name": "en_ev1-04_slow",
   "lang": "en",
-  "text": "Pick the yellow star."
+  "text": "Oh, I need the yellow star for the tree!"
  },
  {
-  "name": "en_en1-05",
+  "name": "en_ev1-05",
   "lang": "en",
-  "text": "Hang the yellow candy cane on the tree."
+  "text": "Chispa, bring me the yellow candy cane, please."
  },
  {
-  "name": "en_en1-05_slow",
+  "name": "en_ev1-05_slow",
   "lang": "en",
-  "text": "Hang the yellow candy cane on the tree."
+  "text": "Chispa, bring me the yellow candy cane, please."
  },
  {
-  "name": "en_en1-06",
+  "name": "en_ev1-06",
   "lang": "en",
-  "text": "Give me the red sock, please."
+  "text": "Let's decorate! Pick the red sock."
  },
  {
-  "name": "en_en1-06_slow",
+  "name": "en_ev1-06_slow",
   "lang": "en",
-  "text": "Give me the red sock, please."
+  "text": "Let's decorate! Pick the red sock."
  },
  {
-  "name": "en_en1-07",
+  "name": "en_ev1-07",
   "lang": "en",
-  "text": "Take the green sock."
+  "text": "Hurry! Find the green sock and hang it up."
  },
  {
-  "name": "en_en1-07_slow",
+  "name": "en_ev1-07_slow",
   "lang": "en",
-  "text": "Take the green sock."
+  "text": "Hurry! Find the green sock and hang it up."
  },
  {
-  "name": "en_en1-08",
+  "name": "en_ev1-08",
   "lang": "en",
-  "text": "Pick the green candy cane."
+  "text": "Give Ginger the green candy cane, please."
  },
  {
-  "name": "en_en1-08_slow",
+  "name": "en_ev1-08_slow",
   "lang": "en",
-  "text": "Pick the green candy cane."
+  "text": "Give Ginger the green candy cane, please."
  },
  {
-  "name": "en_en1-09",
+  "name": "en_ev1-09",
   "lang": "en",
-  "text": "Hang the green gift on the tree."
+  "text": "Look! Take the green gift from the belt."
  },
  {
-  "name": "en_en1-09_slow",
+  "name": "en_ev1-09_slow",
   "lang": "en",
-  "text": "Hang the green gift on the tree."
+  "text": "Look! Take the green gift from the belt."
  },
  {
-  "name": "en_en1-10",
+  "name": "en_ev1-10",
   "lang": "en",
-  "text": "Give me the purple star, please."
+  "text": "Please, pick up the purple star."
  },
  {
-  "name": "en_en1-10_slow",
+  "name": "en_ev1-10_slow",
   "lang": "en",
-  "text": "Give me the purple star, please."
+  "text": "Please, pick up the purple star."
  },
  {
-  "name": "en_en1-11",
+  "name": "en_ev1-11",
   "lang": "en",
-  "text": "Take the red ball."
+  "text": "Quick! Grab the red ball now."
  },
  {
-  "name": "en_en1-11_slow",
+  "name": "en_ev1-11_slow",
   "lang": "en",
-  "text": "Take the red ball."
+  "text": "Quick! Grab the red ball now."
  },
  {
-  "name": "en_en1-12",
+  "name": "en_ev1-12",
   "lang": "en",
-  "text": "Pick the red candy cane."
+  "text": "Could you hand me the red candy cane?"
  },
  {
-  "name": "en_en1-12_slow",
+  "name": "en_ev1-12_slow",
   "lang": "en",
-  "text": "Pick the red candy cane."
+  "text": "Could you hand me the red candy cane?"
  },
  {
-  "name": "en_en1-13",
+  "name": "en_ev1-13",
   "lang": "en",
   "text": "Hang the red star on the tree."
  },
  {
-  "name": "en_en1-13_slow",
+  "name": "en_ev1-13_slow",
   "lang": "en",
   "text": "Hang the red star on the tree."
  },
  {
-  "name": "en_en1-14",
+  "name": "en_ev1-14",
   "lang": "en",
-  "text": "Give me the green bell, please."
+  "text": "Can you grab the green bell, please?"
  },
  {
-  "name": "en_en1-14_slow",
+  "name": "en_ev1-14_slow",
   "lang": "en",
-  "text": "Give me the green bell, please."
+  "text": "Can you grab the green bell, please?"
  },
  {
-  "name": "en_en1-15",
+  "name": "en_ev1-15",
   "lang": "en",
-  "text": "Take the blue sock."
+  "text": "Ginger needs the blue sock. Take it!"
  },
  {
-  "name": "en_en1-15_slow",
+  "name": "en_ev1-15_slow",
   "lang": "en",
-  "text": "Take the blue sock."
+  "text": "Ginger needs the blue sock. Take it!"
  },
  {
-  "name": "en_en1-16",
+  "name": "en_ev1-16",
   "lang": "en",
-  "text": "Pick the white candy cane."
+  "text": "Oh, I need the white candy cane for the tree!"
  },
  {
-  "name": "en_en1-16_slow",
+  "name": "en_ev1-16_slow",
   "lang": "en",
-  "text": "Pick the white candy cane."
+  "text": "Oh, I need the white candy cane for the tree!"
  },
  {
-  "name": "en_en1-17",
+  "name": "en_ev1-17",
   "lang": "en",
-  "text": "Hang the white star on the tree."
+  "text": "Chispa, bring me the white star, please."
  },
  {
-  "name": "en_en1-17_slow",
+  "name": "en_ev1-17_slow",
   "lang": "en",
-  "text": "Hang the white star on the tree."
+  "text": "Chispa, bring me the white star, please."
  },
  {
-  "name": "en_en1-18",
+  "name": "en_ev1-18",
   "lang": "en",
-  "text": "Give me the green star, please."
+  "text": "Let's decorate! Pick the green star."
  },
  {
-  "name": "en_en1-18_slow",
+  "name": "en_ev1-18_slow",
   "lang": "en",
-  "text": "Give me the green star, please."
+  "text": "Let's decorate! Pick the green star."
  },
  {
-  "name": "en_en1-19",
+  "name": "en_ev1-19",
   "lang": "en",
-  "text": "Take the purple sock."
+  "text": "Hurry! Find the purple sock and hang it up."
  },
  {
-  "name": "en_en1-19_slow",
+  "name": "en_ev1-19_slow",
   "lang": "en",
-  "text": "Take the purple sock."
+  "text": "Hurry! Find the purple sock and hang it up."
  },
  {
-  "name": "en_en1-20",
+  "name": "en_ev1-20",
   "lang": "en",
-  "text": "Pick the blue ball."
+  "text": "Give Ginger the blue ball, please."
  },
  {
-  "name": "en_en1-20_slow",
+  "name": "en_ev1-20_slow",
   "lang": "en",
-  "text": "Pick the blue ball."
+  "text": "Give Ginger the blue ball, please."
  },
  {
-  "name": "en_en1-21",
+  "name": "en_ev1-21",
   "lang": "en",
-  "text": "Hang the green ball on the tree."
+  "text": "Look! Take the green ball from the belt."
  },
  {
-  "name": "en_en1-21_slow",
+  "name": "en_ev1-21_slow",
   "lang": "en",
-  "text": "Hang the green ball on the tree."
+  "text": "Look! Take the green ball from the belt."
  },
  {
-  "name": "en_en1-22",
+  "name": "en_ev1-22",
   "lang": "en",
-  "text": "Give me the purple candy cane, please."
+  "text": "Please, pick up the purple candy cane."
  },
  {
-  "name": "en_en1-22_slow",
+  "name": "en_ev1-22_slow",
   "lang": "en",
-  "text": "Give me the purple candy cane, please."
+  "text": "Please, pick up the purple candy cane."
  },
  {
-  "name": "en_en1-23",
+  "name": "en_ev1-23",
   "lang": "en",
-  "text": "Take the yellow gift."
+  "text": "Quick! Grab the yellow gift now."
  },
  {
-  "name": "en_en1-23_slow",
+  "name": "en_ev1-23_slow",
   "lang": "en",
-  "text": "Take the yellow gift."
+  "text": "Quick! Grab the yellow gift now."
  },
  {
-  "name": "en_en1-24",
+  "name": "en_ev1-24",
   "lang": "en",
-  "text": "Pick the purple gift."
+  "text": "Could you hand me the purple gift?"
  },
  {
-  "name": "en_en1-24_slow",
+  "name": "en_ev1-24_slow",
   "lang": "en",
-  "text": "Pick the purple gift."
+  "text": "Could you hand me the purple gift?"
+ },
+ {
+  "name": "en_ev1-25",
+  "lang": "en",
+  "text": "Hang the blue star on the tree."
+ },
+ {
+  "name": "en_ev1-25_slow",
+  "lang": "en",
+  "text": "Hang the blue star on the tree."
+ },
+ {
+  "name": "en_ev1-26",
+  "lang": "en",
+  "text": "Can you grab the white sock, please?"
+ },
+ {
+  "name": "en_ev1-26_slow",
+  "lang": "en",
+  "text": "Can you grab the white sock, please?"
+ },
+ {
+  "name": "en_ev1-27",
+  "lang": "en",
+  "text": "Ginger needs the red gift. Take it!"
+ },
+ {
+  "name": "en_ev1-27_slow",
+  "lang": "en",
+  "text": "Ginger needs the red gift. Take it!"
+ },
+ {
+  "name": "en_ev1-28",
+  "lang": "en",
+  "text": "Oh, I need the white gift for the tree!"
+ },
+ {
+  "name": "en_ev1-28_slow",
+  "lang": "en",
+  "text": "Oh, I need the white gift for the tree!"
+ },
+ {
+  "name": "en_ev1-29",
+  "lang": "en",
+  "text": "Chispa, bring me the yellow bell, please."
+ },
+ {
+  "name": "en_ev1-29_slow",
+  "lang": "en",
+  "text": "Chispa, bring me the yellow bell, please."
+ },
+ {
+  "name": "en_ev1-30",
+  "lang": "en",
+  "text": "Let's decorate! Pick the purple bell."
+ },
+ {
+  "name": "en_ev1-30_slow",
+  "lang": "en",
+  "text": "Let's decorate! Pick the purple bell."
+ },
+ {
+  "name": "en_ev1-31",
+  "lang": "en",
+  "text": "Hurry! Find the white bell and hang it up."
+ },
+ {
+  "name": "en_ev1-31_slow",
+  "lang": "en",
+  "text": "Hurry! Find the white bell and hang it up."
+ },
+ {
+  "name": "en_ev1-32",
+  "lang": "en",
+  "text": "Give Ginger the yellow sock, please."
+ },
+ {
+  "name": "en_ev1-32_slow",
+  "lang": "en",
+  "text": "Give Ginger the yellow sock, please."
+ },
+ {
+  "name": "en_ev1-33",
+  "lang": "en",
+  "text": "Look! Take the red bell from the belt."
+ },
+ {
+  "name": "en_ev1-33_slow",
+  "lang": "en",
+  "text": "Look! Take the red bell from the belt."
+ },
+ {
+  "name": "en_ev1-34",
+  "lang": "en",
+  "text": "Please, pick up the blue gift."
+ },
+ {
+  "name": "en_ev1-34_slow",
+  "lang": "en",
+  "text": "Please, pick up the blue gift."
+ },
+ {
+  "name": "en_ev1-35",
+  "lang": "en",
+  "text": "Quick! Grab the blue candy cane now."
+ },
+ {
+  "name": "en_ev1-35_slow",
+  "lang": "en",
+  "text": "Quick! Grab the blue candy cane now."
+ },
+ {
+  "name": "en_ev1-36",
+  "lang": "en",
+  "text": "Could you hand me the blue bell?"
+ },
+ {
+  "name": "en_ev1-36_slow",
+  "lang": "en",
+  "text": "Could you hand me the blue bell?"
  },
  {
   "name": "es_sp1_0",
@@ -505,244 +625,399 @@
   "text": "Esta noche hay una cena especial."
  },
  {
-  "name": "en_en2-01",
+  "name": "es_sp1_20",
+  "lang": "es",
+  "text": "Mi perro juega en el jardín con la pelota."
+ },
+ {
+  "name": "es_sp1_21",
+  "lang": "es",
+  "text": "En el recreo me como una pera madura."
+ },
+ {
+  "name": "es_sp1_22",
+  "lang": "es",
+  "text": "Para desayunar tomo gofio con leche."
+ },
+ {
+  "name": "es_sp1_23",
+  "lang": "es",
+  "text": "En el zoo vimos una jirafa muy alta."
+ },
+ {
+  "name": "es_sp1_24",
+  "lang": "es",
+  "text": "¡hola, amigos! Vamos a la playa."
+ },
+ {
+  "name": "es_sp1_25",
+  "lang": "es",
+  "text": "Escribo una carta a los Reyes Magos."
+ },
+ {
+  "name": "es_sp1_26",
+  "lang": "es",
+  "text": "Ayer llovió mucho en la isla."
+ },
+ {
+  "name": "en_ev2-01",
   "lang": "en",
   "text": "Put the yellow gift at the top of the tree."
  },
  {
-  "name": "en_en2-01_slow",
+  "name": "en_ev2-01_slow",
   "lang": "en",
   "text": "Put the yellow gift at the top of the tree."
  },
  {
-  "name": "en_en2-02",
+  "name": "en_ev2-02",
   "lang": "en",
-  "text": "Hang the red candy cane on the left branch."
+  "text": "Hang the red candy cane on the left branch, please."
  },
  {
-  "name": "en_en2-02_slow",
+  "name": "en_ev2-02_slow",
   "lang": "en",
-  "text": "Hang the red candy cane on the left branch."
+  "text": "Hang the red candy cane on the left branch, please."
  },
  {
-  "name": "en_en2-03",
+  "name": "en_ev2-03",
   "lang": "en",
-  "text": "Please, put the blue candy cane on the right branch."
+  "text": "Ginger says: put the blue candy cane on the right branch."
  },
  {
-  "name": "en_en2-03_slow",
+  "name": "en_ev2-03_slow",
   "lang": "en",
-  "text": "Please, put the blue candy cane on the right branch."
+  "text": "Ginger says: put the blue candy cane on the right branch."
  },
  {
-  "name": "en_en2-04",
+  "name": "en_ev2-04",
   "lang": "en",
-  "text": "Put the blue sock under the tree."
+  "text": "Can you hang the blue sock under the tree?"
  },
  {
-  "name": "en_en2-04_slow",
+  "name": "en_ev2-04_slow",
   "lang": "en",
-  "text": "Put the blue sock under the tree."
+  "text": "Can you hang the blue sock under the tree?"
  },
  {
-  "name": "en_en2-05",
+  "name": "en_ev2-05",
   "lang": "en",
-  "text": "Hang the green candy cane next to the snowman."
+  "text": "Quick! Place the green candy cane next to the snowman."
  },
  {
-  "name": "en_en2-05_slow",
+  "name": "en_ev2-05_slow",
   "lang": "en",
-  "text": "Hang the green candy cane next to the snowman."
+  "text": "Quick! Place the green candy cane next to the snowman."
  },
  {
-  "name": "en_en2-06",
+  "name": "en_ev2-06",
   "lang": "en",
-  "text": "Please, put the yellow candy cane at the top of the tree."
+  "text": "Let's decorate: the yellow candy cane goes at the top of the tree."
  },
  {
-  "name": "en_en2-06_slow",
+  "name": "en_ev2-06_slow",
   "lang": "en",
-  "text": "Please, put the yellow candy cane at the top of the tree."
+  "text": "Let's decorate: the yellow candy cane goes at the top of the tree."
  },
  {
-  "name": "en_en2-07",
+  "name": "en_ev2-07",
   "lang": "en",
-  "text": "Put the yellow star on the left branch."
+  "text": "Oh! Please, add the yellow star on the left branch."
  },
  {
-  "name": "en_en2-07_slow",
+  "name": "en_ev2-07_slow",
   "lang": "en",
-  "text": "Put the yellow star on the left branch."
+  "text": "Oh! Please, add the yellow star on the left branch."
  },
  {
-  "name": "en_en2-08",
+  "name": "en_ev2-08",
   "lang": "en",
-  "text": "Hang the green sock on the right branch."
+  "text": "Chispa wants the green sock on the right branch. Go!"
  },
  {
-  "name": "en_en2-08_slow",
+  "name": "en_ev2-08_slow",
   "lang": "en",
-  "text": "Hang the green sock on the right branch."
+  "text": "Chispa wants the green sock on the right branch. Go!"
  },
  {
-  "name": "en_en2-09",
+  "name": "en_ev2-09",
   "lang": "en",
-  "text": "Please, put the red bell under the tree."
+  "text": "Look at the tree. Hang the red bell under the tree."
  },
  {
-  "name": "en_en2-09_slow",
+  "name": "en_ev2-09_slow",
   "lang": "en",
-  "text": "Please, put the red bell under the tree."
+  "text": "Look at the tree. Hang the red bell under the tree."
  },
  {
-  "name": "en_en2-10",
+  "name": "en_ev2-10",
   "lang": "en",
-  "text": "Put the green bell next to the snowman."
+  "text": "Ready? Put the green bell next to the snowman, please."
  },
  {
-  "name": "en_en2-10_slow",
+  "name": "en_ev2-10_slow",
   "lang": "en",
-  "text": "Put the green bell next to the snowman."
+  "text": "Ready? Put the green bell next to the snowman, please."
  },
  {
-  "name": "en_en2-11",
+  "name": "en_ev2-11",
   "lang": "en",
-  "text": "Hang the purple ball at the top of the tree."
+  "text": "Can you put the purple ball at the top of the tree, please?"
  },
  {
-  "name": "en_en2-11_slow",
+  "name": "en_ev2-11_slow",
   "lang": "en",
-  "text": "Hang the purple ball at the top of the tree."
+  "text": "Can you put the purple ball at the top of the tree, please?"
  },
  {
-  "name": "en_en2-12",
+  "name": "en_ev2-12",
   "lang": "en",
-  "text": "Please, put the purple gift on the left branch."
+  "text": "Ginger needs help. Hang the purple gift on the left branch."
  },
  {
-  "name": "en_en2-12_slow",
+  "name": "en_ev2-12_slow",
   "lang": "en",
-  "text": "Please, put the purple gift on the left branch."
+  "text": "Ginger needs help. Hang the purple gift on the left branch."
  },
  {
-  "name": "en_en2-13",
+  "name": "en_ev2-13",
   "lang": "en",
   "text": "Put the green ball on the right branch."
  },
  {
-  "name": "en_en2-13_slow",
+  "name": "en_ev2-13_slow",
   "lang": "en",
   "text": "Put the green ball on the right branch."
  },
  {
-  "name": "en_en2-14",
+  "name": "en_ev2-14",
   "lang": "en",
-  "text": "Hang the blue gift under the tree."
+  "text": "Hang the blue gift under the tree, please."
  },
  {
-  "name": "en_en2-14_slow",
+  "name": "en_ev2-14_slow",
   "lang": "en",
-  "text": "Hang the blue gift under the tree."
+  "text": "Hang the blue gift under the tree, please."
  },
  {
-  "name": "en_en2-15",
+  "name": "en_ev2-15",
   "lang": "en",
-  "text": "Please, put the white gift next to the snowman."
+  "text": "Ginger says: put the white gift next to the snowman."
  },
  {
-  "name": "en_en2-15_slow",
+  "name": "en_ev2-15_slow",
   "lang": "en",
-  "text": "Please, put the white gift next to the snowman."
+  "text": "Ginger says: put the white gift next to the snowman."
  },
  {
-  "name": "en_en2-16",
+  "name": "en_ev2-16",
   "lang": "en",
-  "text": "Put the purple star at the top of the tree."
+  "text": "Can you hang the purple star at the top of the tree?"
  },
  {
-  "name": "en_en2-16_slow",
+  "name": "en_ev2-16_slow",
   "lang": "en",
-  "text": "Put the purple star at the top of the tree."
+  "text": "Can you hang the purple star at the top of the tree?"
  },
  {
-  "name": "en_en2-17",
+  "name": "en_ev2-17",
   "lang": "en",
-  "text": "Hang the red star on the left branch."
+  "text": "Quick! Place the red star on the left branch."
  },
  {
-  "name": "en_en2-17_slow",
+  "name": "en_ev2-17_slow",
   "lang": "en",
-  "text": "Hang the red star on the left branch."
+  "text": "Quick! Place the red star on the left branch."
  },
  {
-  "name": "en_en2-18",
+  "name": "en_ev2-18",
   "lang": "en",
-  "text": "Please, put the purple candy cane on the right branch."
+  "text": "Let's decorate: the purple candy cane goes on the right branch."
  },
  {
-  "name": "en_en2-18_slow",
+  "name": "en_ev2-18_slow",
   "lang": "en",
-  "text": "Please, put the purple candy cane on the right branch."
+  "text": "Let's decorate: the purple candy cane goes on the right branch."
  },
  {
-  "name": "en_en2-19",
+  "name": "en_ev2-19",
   "lang": "en",
-  "text": "Put the white bell under the tree."
+  "text": "Oh! Please, add the white bell under the tree."
  },
  {
-  "name": "en_en2-19_slow",
+  "name": "en_ev2-19_slow",
   "lang": "en",
-  "text": "Put the white bell under the tree."
+  "text": "Oh! Please, add the white bell under the tree."
  },
  {
-  "name": "en_en2-20",
+  "name": "en_ev2-20",
   "lang": "en",
-  "text": "Hang the white sock next to the snowman."
+  "text": "Chispa wants the white sock next to the snowman. Go!"
  },
  {
-  "name": "en_en2-20_slow",
+  "name": "en_ev2-20_slow",
   "lang": "en",
-  "text": "Hang the white sock next to the snowman."
+  "text": "Chispa wants the white sock next to the snowman. Go!"
  },
  {
-  "name": "en_en2-21",
+  "name": "en_ev2-21",
   "lang": "en",
-  "text": "Please, put the red sock at the top of the tree."
+  "text": "Look at the tree. Hang the red sock at the top of the tree."
  },
  {
-  "name": "en_en2-21_slow",
+  "name": "en_ev2-21_slow",
   "lang": "en",
-  "text": "Please, put the red sock at the top of the tree."
+  "text": "Look at the tree. Hang the red sock at the top of the tree."
  },
  {
-  "name": "en_en2-22",
+  "name": "en_ev2-22",
   "lang": "en",
-  "text": "Put the white candy cane on the left branch."
+  "text": "Ready? Put the white candy cane on the left branch, please."
  },
  {
-  "name": "en_en2-22_slow",
+  "name": "en_ev2-22_slow",
   "lang": "en",
-  "text": "Put the white candy cane on the left branch."
+  "text": "Ready? Put the white candy cane on the left branch, please."
  },
  {
-  "name": "en_en2-23",
+  "name": "en_ev2-23",
   "lang": "en",
-  "text": "Hang the purple bell on the right branch."
+  "text": "Can you put the purple bell on the right branch, please?"
  },
  {
-  "name": "en_en2-23_slow",
+  "name": "en_ev2-23_slow",
   "lang": "en",
-  "text": "Hang the purple bell on the right branch."
+  "text": "Can you put the purple bell on the right branch, please?"
  },
  {
-  "name": "en_en2-24",
+  "name": "en_ev2-24",
   "lang": "en",
-  "text": "Please, put the red ball under the tree."
+  "text": "Ginger needs help. Hang the red ball under the tree."
  },
  {
-  "name": "en_en2-24_slow",
+  "name": "en_ev2-24_slow",
   "lang": "en",
-  "text": "Please, put the red ball under the tree."
+  "text": "Ginger needs help. Hang the red ball under the tree."
+ },
+ {
+  "name": "en_ev2-25",
+  "lang": "en",
+  "text": "Put the purple sock next to the snowman."
+ },
+ {
+  "name": "en_ev2-25_slow",
+  "lang": "en",
+  "text": "Put the purple sock next to the snowman."
+ },
+ {
+  "name": "en_ev2-26",
+  "lang": "en",
+  "text": "Hang the blue star at the top of the tree, please."
+ },
+ {
+  "name": "en_ev2-26_slow",
+  "lang": "en",
+  "text": "Hang the blue star at the top of the tree, please."
+ },
+ {
+  "name": "en_ev2-27",
+  "lang": "en",
+  "text": "Ginger says: put the white star on the left branch."
+ },
+ {
+  "name": "en_ev2-27_slow",
+  "lang": "en",
+  "text": "Ginger says: put the white star on the left branch."
+ },
+ {
+  "name": "en_ev2-28",
+  "lang": "en",
+  "text": "Can you hang the red gift on the right branch?"
+ },
+ {
+  "name": "en_ev2-28_slow",
+  "lang": "en",
+  "text": "Can you hang the red gift on the right branch?"
+ },
+ {
+  "name": "en_ev2-29",
+  "lang": "en",
+  "text": "Quick! Place the yellow bell under the tree."
+ },
+ {
+  "name": "en_ev2-29_slow",
+  "lang": "en",
+  "text": "Quick! Place the yellow bell under the tree."
+ },
+ {
+  "name": "en_ev2-30",
+  "lang": "en",
+  "text": "Let's decorate: the blue ball goes next to the snowman."
+ },
+ {
+  "name": "en_ev2-30_slow",
+  "lang": "en",
+  "text": "Let's decorate: the blue ball goes next to the snowman."
+ },
+ {
+  "name": "en_ev2-31",
+  "lang": "en",
+  "text": "Oh! Please, add the white ball at the top of the tree."
+ },
+ {
+  "name": "en_ev2-31_slow",
+  "lang": "en",
+  "text": "Oh! Please, add the white ball at the top of the tree."
+ },
+ {
+  "name": "en_ev2-32",
+  "lang": "en",
+  "text": "Chispa wants the yellow sock on the left branch. Go!"
+ },
+ {
+  "name": "en_ev2-32_slow",
+  "lang": "en",
+  "text": "Chispa wants the yellow sock on the left branch. Go!"
+ },
+ {
+  "name": "en_ev2-33",
+  "lang": "en",
+  "text": "Look at the tree. Hang the green gift on the right branch."
+ },
+ {
+  "name": "en_ev2-33_slow",
+  "lang": "en",
+  "text": "Look at the tree. Hang the green gift on the right branch."
+ },
+ {
+  "name": "en_ev2-34",
+  "lang": "en",
+  "text": "Ready? Put the yellow ball under the tree, please."
+ },
+ {
+  "name": "en_ev2-34_slow",
+  "lang": "en",
+  "text": "Ready? Put the yellow ball under the tree, please."
+ },
+ {
+  "name": "en_ev2-35",
+  "lang": "en",
+  "text": "Can you put the green star next to the snowman, please?"
+ },
+ {
+  "name": "en_ev2-35_slow",
+  "lang": "en",
+  "text": "Can you put the green star next to the snowman, please?"
+ },
+ {
+  "name": "en_ev2-36",
+  "lang": "en",
+  "text": "Ginger needs help. Hang the blue bell at the top of the tree."
+ },
+ {
+  "name": "en_ev2-36_slow",
+  "lang": "en",
+  "text": "Ginger needs help. Hang the blue bell at the top of the tree."
  },
  {
   "name": "es_sp2_0",
@@ -890,184 +1165,229 @@
   "text": "Hoy es el último día de clase del año."
  },
  {
-  "name": "en_en3-01",
-  "lang": "en",
-  "text": "First, put the green star at the top of the tree. Then, hang the green sock on the left branch."
+  "name": "es_sp2_29",
+  "lang": "es",
+  "text": "Los niños de Canarias buscan la estrella en el cielo."
  },
  {
-  "name": "en_en3-01_slow",
-  "lang": "en",
-  "text": "First, put the green star at the top of the tree. Then, hang the green sock on the left branch."
+  "name": "es_sp2_30",
+  "lang": "es",
+  "text": "Mi abuela prepara el bizcocho más rico de Navidad."
  },
  {
-  "name": "en_en3-02",
-  "lang": "en",
-  "text": "First, put the white candy cane next to the snowman. Then, hang the blue ball on the left branch."
+  "name": "es_sp2_31",
+  "lang": "es",
+  "text": "Mi maestra es muy generosa con todos."
  },
  {
-  "name": "en_en3-02_slow",
-  "lang": "en",
-  "text": "First, put the white candy cane next to the snowman. Then, hang the blue ball on the left branch."
+  "name": "es_sp2_32",
+  "lang": "es",
+  "text": "Mi primo ha ganado el concurso del belén."
  },
  {
-  "name": "en_en3-03",
-  "lang": "en",
-  "text": "First, put the green ball under the tree. Then, hang the white ball next to the snowman."
+  "name": "es_sp2_33",
+  "lang": "es",
+  "text": "Mi hermano llega tarde al colegio los lunes."
  },
  {
-  "name": "en_en3-03_slow",
-  "lang": "en",
-  "text": "First, put the green ball under the tree. Then, hang the white ball next to the snowman."
+  "name": "es_sp2_34",
+  "lang": "es",
+  "text": "Este verano visitamos Gáldar en Gran Canaria."
  },
  {
-  "name": "en_en3-04",
-  "lang": "en",
-  "text": "First, put the green bell at the top of the tree. Then, hang the blue sock on the left branch."
+  "name": "es_sp2_35",
+  "lang": "es",
+  "text": "Escribo mi carta con un lápiz de colores."
  },
  {
-  "name": "en_en3-04_slow",
-  "lang": "en",
-  "text": "First, put the green bell at the top of the tree. Then, hang the blue sock on the left branch."
+  "name": "es_sp2_36",
+  "lang": "es",
+  "text": "Vivo en Gran Canaria, una isla muy bonita."
  },
  {
-  "name": "en_en3-05",
-  "lang": "en",
-  "text": "First, put the yellow gift on the left branch. Then, hang the red bell on the right branch."
+  "name": "es_sp2_37",
+  "lang": "es",
+  "text": "Por la mañana comemos churros con miel."
  },
  {
-  "name": "en_en3-05_slow",
+  "name": "en_ev3-01",
   "lang": "en",
-  "text": "First, put the yellow gift on the left branch. Then, hang the red bell on the right branch."
+  "text": "First, put the green star at the top of the tree. Then, put the green sock on the right branch."
  },
  {
-  "name": "en_en3-06",
+  "name": "en_ev3-01_slow",
   "lang": "en",
-  "text": "First, put the red star next to the snowman. Then, hang the yellow star under the tree."
+  "text": "First, put the green star at the top of the tree. Then, put the green sock on the right branch."
  },
  {
-  "name": "en_en3-06_slow",
+  "name": "en_ev3-02",
   "lang": "en",
-  "text": "First, put the red star next to the snowman. Then, hang the yellow star under the tree."
+  "text": "Listen well. First, place the white candy cane on the left branch. Next, place the blue ball under the tree."
  },
  {
-  "name": "en_en3-07",
+  "name": "en_ev3-02_slow",
   "lang": "en",
-  "text": "First, put the yellow candy cane on the left branch. Then, hang the purple ball on the right branch."
+  "text": "Listen well. First, place the white candy cane on the left branch. Next, place the blue ball under the tree."
  },
  {
-  "name": "en_en3-07_slow",
+  "name": "en_ev3-03",
   "lang": "en",
-  "text": "First, put the yellow candy cane on the left branch. Then, hang the purple ball on the right branch."
+  "text": "Ginger has two jobs. First, add the green ball on the right branch. After that, hang the white ball next to the snowman."
  },
  {
-  "name": "en_en3-08",
+  "name": "en_ev3-03_slow",
   "lang": "en",
-  "text": "First, put the red candy cane on the right branch. Then, hang the white sock at the top of the tree."
+  "text": "Ginger has two jobs. First, add the green ball on the right branch. After that, hang the white ball next to the snowman."
  },
  {
-  "name": "en_en3-08_slow",
+  "name": "en_ev3-04",
   "lang": "en",
-  "text": "First, put the red candy cane on the right branch. Then, hang the white sock at the top of the tree."
+  "text": "Two jobs for you! First, put the green bell under the tree. Then, put the blue sock at the top of the tree."
  },
  {
-  "name": "en_en3-09",
+  "name": "en_ev3-04_slow",
   "lang": "en",
-  "text": "First, put the white gift under the tree. Then, hang the yellow ball next to the snowman."
+  "text": "Two jobs for you! First, put the green bell under the tree. Then, put the blue sock at the top of the tree."
  },
  {
-  "name": "en_en3-09_slow",
+  "name": "en_ev3-05",
   "lang": "en",
-  "text": "First, put the white gift under the tree. Then, hang the yellow ball next to the snowman."
+  "text": "Ready? First, place the yellow gift next to the snowman. Next, place the red bell on the left branch."
  },
  {
-  "name": "en_en3-10",
+  "name": "en_ev3-05_slow",
   "lang": "en",
-  "text": "First, put the yellow bell on the right branch. Then, hang the purple gift under the tree."
+  "text": "Ready? First, place the yellow gift next to the snowman. Next, place the red bell on the left branch."
  },
  {
-  "name": "en_en3-10_slow",
+  "name": "en_ev3-06",
   "lang": "en",
-  "text": "First, put the yellow bell on the right branch. Then, hang the purple gift under the tree."
+  "text": "First, add the red star at the top of the tree. After that, hang the yellow star on the right branch."
  },
  {
-  "name": "en_en3-11",
+  "name": "en_ev3-06_slow",
   "lang": "en",
-  "text": "First, put the blue star at the top of the tree. Then, hang the green candy cane on the left branch."
+  "text": "First, add the red star at the top of the tree. After that, hang the yellow star on the right branch."
  },
  {
-  "name": "en_en3-11_slow",
+  "name": "en_ev3-07",
   "lang": "en",
-  "text": "First, put the blue star at the top of the tree. Then, hang the green candy cane on the left branch."
+  "text": "Listen well. First, put the yellow candy cane on the left branch. Then, put the purple ball under the tree."
  },
  {
-  "name": "en_en3-12",
+  "name": "en_ev3-07_slow",
   "lang": "en",
-  "text": "First, put the red sock next to the snowman. Then, hang the purple star on the left branch."
+  "text": "Listen well. First, put the yellow candy cane on the left branch. Then, put the purple ball under the tree."
  },
  {
-  "name": "en_en3-12_slow",
+  "name": "en_ev3-08",
   "lang": "en",
-  "text": "First, put the red sock next to the snowman. Then, hang the purple star on the left branch."
+  "text": "Ginger has two jobs. First, place the red candy cane on the right branch. Next, place the white sock next to the snowman."
  },
  {
-  "name": "en_en3-13",
+  "name": "en_ev3-08_slow",
   "lang": "en",
-  "text": "First, put the blue gift under the tree. Then, hang the blue bell next to the snowman."
+  "text": "Ginger has two jobs. First, place the red candy cane on the right branch. Next, place the white sock next to the snowman."
  },
  {
-  "name": "en_en3-13_slow",
+  "name": "en_ev3-09",
   "lang": "en",
-  "text": "First, put the blue gift under the tree. Then, hang the blue bell next to the snowman."
+  "text": "Two jobs for you! First, add the white gift under the tree. After that, hang the yellow ball at the top of the tree."
  },
  {
-  "name": "en_en3-14",
+  "name": "en_ev3-09_slow",
   "lang": "en",
-  "text": "First, put the purple sock at the top of the tree. Then, hang the purple bell on the left branch."
+  "text": "Two jobs for you! First, add the white gift under the tree. After that, hang the yellow ball at the top of the tree."
  },
  {
-  "name": "en_en3-14_slow",
+  "name": "en_ev3-10",
   "lang": "en",
-  "text": "First, put the purple sock at the top of the tree. Then, hang the purple bell on the left branch."
+  "text": "Ready? First, put the yellow bell next to the snowman. Then, put the purple gift on the left branch."
  },
  {
-  "name": "en_en3-15",
+  "name": "en_ev3-10_slow",
   "lang": "en",
-  "text": "First, put the purple candy cane on the left branch. Then, hang the red ball on the right branch."
+  "text": "Ready? First, put the yellow bell next to the snowman. Then, put the purple gift on the left branch."
  },
  {
-  "name": "en_en3-15_slow",
+  "name": "en_ev3-11",
   "lang": "en",
-  "text": "First, put the purple candy cane on the left branch. Then, hang the red ball on the right branch."
+  "text": "First, place the blue star at the top of the tree. Next, place the green candy cane on the right branch."
  },
  {
-  "name": "en_en3-16",
+  "name": "en_ev3-11_slow",
   "lang": "en",
-  "text": "First, put the white star next to the snowman. Then, hang the red gift under the tree."
+  "text": "First, place the blue star at the top of the tree. Next, place the green candy cane on the right branch."
  },
  {
-  "name": "en_en3-16_slow",
+  "name": "en_ev3-12",
   "lang": "en",
-  "text": "First, put the white star next to the snowman. Then, hang the red gift under the tree."
+  "text": "Listen well. First, add the red sock on the left branch. After that, hang the purple star under the tree."
  },
  {
-  "name": "en_en3-17",
+  "name": "en_ev3-12_slow",
   "lang": "en",
-  "text": "First, put the green gift on the left branch. Then, hang the yellow sock on the right branch."
+  "text": "Listen well. First, add the red sock on the left branch. After that, hang the purple star under the tree."
  },
  {
-  "name": "en_en3-17_slow",
+  "name": "en_ev3-13",
   "lang": "en",
-  "text": "First, put the green gift on the left branch. Then, hang the yellow sock on the right branch."
+  "text": "Ginger has two jobs. First, put the blue gift on the right branch. Then, put the blue bell next to the snowman."
  },
  {
-  "name": "en_en3-18",
+  "name": "en_ev3-13_slow",
   "lang": "en",
-  "text": "First, put the white bell on the right branch. Then, hang the blue candy cane at the top of the tree."
+  "text": "Ginger has two jobs. First, put the blue gift on the right branch. Then, put the blue bell next to the snowman."
  },
  {
-  "name": "en_en3-18_slow",
+  "name": "en_ev3-14",
   "lang": "en",
-  "text": "First, put the white bell on the right branch. Then, hang the blue candy cane at the top of the tree."
+  "text": "Two jobs for you! First, place the purple sock under the tree. Next, place the purple bell at the top of the tree."
+ },
+ {
+  "name": "en_ev3-14_slow",
+  "lang": "en",
+  "text": "Two jobs for you! First, place the purple sock under the tree. Next, place the purple bell at the top of the tree."
+ },
+ {
+  "name": "en_ev3-15",
+  "lang": "en",
+  "text": "Ready? First, add the purple candy cane next to the snowman. After that, hang the red ball on the left branch."
+ },
+ {
+  "name": "en_ev3-15_slow",
+  "lang": "en",
+  "text": "Ready? First, add the purple candy cane next to the snowman. After that, hang the red ball on the left branch."
+ },
+ {
+  "name": "en_ev3-16",
+  "lang": "en",
+  "text": "First, put the white star at the top of the tree. Then, put the red gift on the right branch."
+ },
+ {
+  "name": "en_ev3-16_slow",
+  "lang": "en",
+  "text": "First, put the white star at the top of the tree. Then, put the red gift on the right branch."
+ },
+ {
+  "name": "en_ev3-17",
+  "lang": "en",
+  "text": "Listen well. First, place the green gift on the left branch. Next, place the yellow sock under the tree."
+ },
+ {
+  "name": "en_ev3-17_slow",
+  "lang": "en",
+  "text": "Listen well. First, place the green gift on the left branch. Next, place the yellow sock under the tree."
+ },
+ {
+  "name": "en_ev3-18",
+  "lang": "en",
+  "text": "Ginger has two jobs. First, add the white bell on the right branch. After that, hang the blue candy cane next to the snowman."
+ },
+ {
+  "name": "en_ev3-18_slow",
+  "lang": "en",
+  "text": "Ginger has two jobs. First, add the white bell on the right branch. After that, hang the blue candy cane next to the snowman."
  },
  {
   "name": "es_sp3_0",
@@ -1097,7 +1417,7 @@
  {
   "name": "es_sp3_5",
   "lang": "es",
-  "text": "Si llueve, iremos al belén en paraguas."
+  "text": "Si llueve, iremos al belén con paraguas."
  },
  {
   "name": "es_sp3_6",
@@ -1162,7 +1482,7 @@
  {
   "name": "es_sp3_18",
   "lang": "es",
-  "text": "Mi hermano canta tan bien que un ruiseñor."
+  "text": "Mi hermano canta tan bien que parece un ruiseñor."
  },
  {
   "name": "es_sp3_19",
@@ -1208,5 +1528,40 @@
   "name": "es_sp3_27",
   "lang": "es",
   "text": "El Teide se cubre de nieve en invierno."
+ },
+ {
+  "name": "es_sp3_28",
+  "lang": "es",
+  "text": "Los Reyes aún no han llegado a casa."
+ },
+ {
+  "name": "es_sp3_29",
+  "lang": "es",
+  "text": "Mi abuela muele el maíz para hacer gofio."
+ },
+ {
+  "name": "es_sp3_30",
+  "lang": "es",
+  "text": "Esta es la primera vez que canto villancicos."
+ },
+ {
+  "name": "es_sp3_31",
+  "lang": "es",
+  "text": "Hicimos una excursión al Teide."
+ },
+ {
+  "name": "es_sp3_32",
+  "lang": "es",
+  "text": "Por la noche hace frío en las cumbres del Teide."
+ },
+ {
+  "name": "es_sp3_33",
+  "lang": "es",
+  "text": "Ayer llamé a mis primos para la cena de Nochebuena."
+ },
+ {
+  "name": "es_sp3_34",
+  "lang": "es",
+  "text": "Bailamos en la verbena de San Juan."
  }
 ]

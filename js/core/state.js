@@ -3,7 +3,7 @@ window.EP = window.EP || {};
 EP.State = (function () {
   const KEY = 'estrellaperdida.v1';
   const D = () => EP.DATA;
-  const defaults = { music: 0.45, sfx: 0.8, voice: 1, muted: false, textScale: 1, calm: false, reduceMotion: false, subtitles: true, contrast: false, pad: 'auto' };
+  const defaults = { music: 0.45, sfx: 0.8, voice: 1, muted: false, textScale: 1, calm: false, reduceMotion: false, subtitles: true, videoSubs: false, contrast: false, pad: 'auto' };
   let store = { settings: Object.assign({}, defaults), counter: 0, sessions: [], current: null };
   let ok = true;
 

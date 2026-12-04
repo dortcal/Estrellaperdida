@@ -88,7 +88,7 @@ EP.UI = (function () {
     const c = h('div', null, h('h2', null, 'Opciones'),
       slider('Música', 'music'), slider('Efectos', 'sfx'), slider('Voz', 'voice'),
       h('div', { class: 'row' }, h('label', null, 'Tamaño del texto'), seg('textScale', [[1, 'A'], [1.2, 'A+'], [1.4, 'A++']])),
-      sw('Modo tranquilo (sin prisa)', 'calm'), sw('Subtítulos y apoyos de texto', 'subtitles'), sw('Alto contraste', 'contrast'), sw('Menos movimiento y efectos', 'reduceMotion'),
+      sw('Modo tranquilo (sin prisa)', 'calm'), sw('Subtítulos y apoyos de texto', 'subtitles'), sw('Subtítulos de los vídeos (desactivados por defecto)', 'videoSubs'), sw('Alto contraste', 'contrast'), sw('Menos movimiento y efectos', 'reduceMotion'),
       h('div', { class: 'row' }, h('label', null, 'Botones en pantalla'), seg('pad', [['auto', 'Auto'], ['on', 'Sí'], ['off', 'No']])),
       h('div', { style: { display: 'flex', gap: '14px', marginTop: '16px' } }, btn('Cerrar', { cls: 'sm', def: true, onclick: () => closeModal() }),
         btn('Borrar datos guardados', { cls: 'ghost', onclick: () => { try { localStorage.removeItem('estrellaperdida.v1'); } catch (e) {} location.reload(); } })));
