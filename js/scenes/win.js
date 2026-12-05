@@ -32,7 +32,7 @@
       EP.UI.add(h('div', { class: 'bubble abs', style: { left: '40px', top: '40px', width: '560px' } }, h('div', { class: 'lilita', style: { fontSize: '40px', color: '#e63946' } }, '¡Feliz Navidad!'), h('div', null, d.victoria + ' ' + d.reyes)),
         h('div', { class: 'abs', style: { left: '40px', bottom: '28px', display: 'flex', gap: '14px' } }, EP.UI.btn('Informe del profesorado', { cls: 'ghost', onclick: () => EP.Game.go('report', { saved: 0 }) }), EP.UI.btn('Volver al inicio ▶', { cls: 'red', def: true, onclick: () => EP.Game.go('title') })));
       const lights = Math.min(9, EP.State.totalLights ? EP.State.totalLights() : 0), g = gradeOf(lights), phrase = pickPhrase(g.letter);
-      EP.UI.add(h('div', { class: 'bubble abs', style: { right: '40px', top: '40px', width: '330px', textAlign: 'center' } },
+      EP.UI.add(h('div', { class: 'bubble abs', style: { right: '40px', top: '120px', width: '330px', textAlign: 'center' } },
         h('div', { style: { fontSize: '18px', fontWeight: 600 } }, 'Puntuación final'),
         h('div', { class: 'lilita', style: { fontSize: '96px', lineHeight: 1, color: g.color } }, g.letter),
         h('div', { style: { fontSize: '22px', fontWeight: 600 } }, lights + ' / 9 luces'),
