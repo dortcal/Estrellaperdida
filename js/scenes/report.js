@@ -30,6 +30,8 @@
       const sum = ST().summarize(c.log), box = h('div', { class: 'panel reportbox' });
       box.appendChild(h('h2', { style: { marginTop: 0 } }, 'La Estrella Perdida · Informe de sesión'));
       box.appendChild(h('div', null, h('b', null, 'Código anónimo: '), c.code, ' · ', h('b', null, 'Ciclo: '), D().cycles[c.cycle].name + ' (' + D().cycles[c.cycle].cursos + ')', ' · ', h('b', null, 'Áreas: '), 'Matemáticas, Lengua Castellana y Literatura, Inglés', ' · ', new Date(c.created).toLocaleString('es-ES'), c.done ? ' · Partida completada' : ' · Partida en curso'));
+      const fld = (t, w) => h('span', { style: { display: 'inline-flex', alignItems: 'flex-end', gap: '6px', flex: w } }, h('b', null, t), h('span', { style: { flex: 1, minWidth: w.split(' ').pop(), borderBottom: '1.5px solid #000', minHeight: '22px' } }));
+      box.appendChild(h('div', { class: 'printonly idbox' }, fld('Nombre y apellidos:', '3 1 230px'), fld('Curso y grupo:', '1 1 110px'), fld('Fecha:', '1 1 90px')));
       const L = c.lights || {}; box.appendChild(h('div', { style: { margin: '8px 0' } }, `Luces: Ortografía ${L.spell || 0}/3 · Matemáticas ${L.math || 0}/3 · Inglés ${L.english || 0}/3 · Reto final ${(c.final && c.final.lights) || 0}/3`));
       const EV = ST().EVID;
       box.appendChild(h('div', { class: 'note' }, 'Cómo se lee el nivel (nº de ítems por criterio): 0 = sin evidencia · 1–' + (EV.parcial - 1) + ' = evidencia insuficiente, no se valora · ' + EV.parcial + '–' + (EV.completa - 1) + ' = valoración parcial, provisional · ' + EV.completa + ' o más = valoración completa, solo referida a esta partida. El nivel usa el % de aciertos a la primera, sin ayudas. Una partida de juego aporta evidencia orientativa: no sustituye a la evaluación del criterio.'));

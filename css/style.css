@@ -88,13 +88,15 @@ table.rep td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.18);vert
  #cv,#bgfill,#chrome,#pad,#sub,#loading,.noprint{display:none!important}
  html,body,#app,#stage,#ui,.modal,.modal .panel,.reportbox{width:100%!important;max-width:100%!important;min-width:0!important;left:auto!important;top:auto!important;margin:0!important;background:#fff!important;background-image:none!important;box-sizing:border-box;overflow:visible!important;position:static!important;transform:none!important;filter:none!important}
  .reportbox *{background-image:none!important;text-shadow:none!important}
- .reportbox table.rep{table-layout:fixed;width:100%!important}.reportbox td,.reportbox th{word-wrap:break-word;overflow-wrap:anywhere;color:#000!important;background:transparent!important}.reportbox th{background:#ddd!important}.reportbox tr{break-inside:avoid;page-break-inside:avoid}.reportbox .lvl{background:#fff!important}.reportbox .note{background:#fff8dc!important;color:#000!important}
+ .reportbox table.rep{table-layout:fixed;width:100%!important}.reportbox td,.reportbox th{word-wrap:break-word;overflow-wrap:anywhere;color:#000!important;background:transparent!important}.reportbox th{background:#ddd!important}.reportbox th:nth-child(2),.reportbox td:nth-child(2){width:34%}.reportbox tr{break-inside:avoid;page-break-inside:avoid}.reportbox .lvl{background:#fff!important}.reportbox .note{background:#fff8dc!important;color:#000!important}
  #ui{position:static}.modal{position:static;background:#fff;display:block}.modal .panel{width:auto;max-height:none;background:#fff;color:#000;border:0;box-shadow:none}
  table.rep th{background:#ddd;color:#000}table.rep td{color:#000;border-color:#999}.lvl{color:#000!important;border:1px solid #000}h2{color:#000!important}
 }
 .reportbox{position:absolute;left:40px;top:70px;width:1200px;height:630px;overflow:auto;touch-action:pan-y;pointer-events:auto;font-size:calc(18px*var(--ts));line-height:1.45}
 .reportbox h2{font-family:Lilita,sans-serif;color:#ffd166;margin:22px 0 8px;font-weight:400;font-size:28px}
 .reportbox .note{background:rgba(255,255,255,.1);border-left:6px solid #ffd166;padding:8px 12px;border-radius:8px;margin:8px 0}
+.printonly{display:none}
+@media print{.printonly.idbox{display:flex!important;gap:18px;flex-wrap:wrap;margin:12px 0 8px;padding:10px 12px;border:1.5px solid #000;border-radius:8px;font-size:16px;color:#000}}
 @media print{.reportbox{position:static!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;background:#fff!important;color:#000!important;border:0!important;box-shadow:none!important}.reportbox .note{background:#f2f2f2;color:#000}table.rep td,table.rep th{font-size:12px}}
 
 /* Aviso de orientación: móviles pequeños en vertical */
