@@ -24,6 +24,10 @@ EP.UI = (function () {
     const r = probe.getBoundingClientRect(); return { l: r.left, t: r.top, r: innerWidth - r.right, b: innerHeight - r.bottom };
   }
   UI.quality = () => geo.q;
+  UI.safeX = () => Math.ceil(geo.ox || 0);
+  EP.Safe = { lo: (half) => Math.max(half + 20, Math.min(640 - 60, UI.safeX() + half + 20)), hi: (half) => 1280 - Math.max(half + 20, Math.min(640 - 60, UI.safeX() + half + 20)),
+    map: (x, a, b, half) => { const lo = EP.Safe.lo(half), hi = EP.Safe.hi(half); return lo + (x - a) / (b - a) * (hi - lo); },
+    x: (x, half) => Math.max(EP.Safe.lo(half), Math.min(EP.Safe.hi(half), x)) };
   UI.drawFill = () => {
     const cv = $('#cv'); if (!bg || !cv) return; const { W, H, ox, oy, q } = geo; if (!ox && !oy) return;
     const g = G2; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, bg.width, bg.height); g.drawImage(cv, ox * q, oy * q); // copia bajo el lienzo: evita la línea en las uniones

@@ -58,7 +58,7 @@
       const it = st.item = st.queue.shift(); st.phase = 'play'; st.itemT = Date.now(); st.ball = null;
       const long = it.text.length > 30; st.dom.q.innerHTML = ''; st.dom.q.style.font = (long ? '600 calc(26px*var(--ts))' : '64px') + ' ' + (long ? 'Fredoka' : 'Lilita'); st.dom.q.style.maxWidth = '860px'; st.dom.q.textContent = it.text;
       st.dom.vis.textContent = it.visual || ''; st.dom.leg.textContent = it.legend || ''; st.dom.vb.style.display = it.visual ? 'block' : 'none';
-      const opts = EP.U.shuffle(it.options), L = opts.length === 3 ? LANES3 : LANES; st.men = opts.map((o, i) => ({ x: L[i], o, off: false, hit: 0, ph: Math.random() * 6, ok: o.v === it.answer, pop: 0 }));
+      const opts = EP.U.shuffle(it.options), L = opts.length === 3 ? LANES3 : LANES; st.men = opts.map((o, i) => ({ x: EP.Safe.map(L[i], 250, 1030, 70), o, off: false, hit: 0, ph: Math.random() * 6, ok: o.v === it.answer, pop: 0 }));
       // 1.er ciclo: cada enunciado se lee en voz alta al empezar
       if (EP.State.cur().cycle === 1) this.say(true);
     },
@@ -130,7 +130,7 @@
     update(dt) {
       if (!st || !['play', 'fb'].includes(st.phase)) return; const I = EP.Input, sp = 620;
       if (I.held.left) { st.px -= sp * dt; st.tx = st.px; } if (I.held.right) { st.px += sp * dt; st.tx = st.px; }
-      st.px += (st.tx - st.px) * Math.min(1, dt * 14); st.px = EP.U.clamp(st.px, 200, 1080); st.tx = EP.U.clamp(st.tx, 200, 1080);
+      st.px += (st.tx - st.px) * Math.min(1, dt * 14); st.px = EP.U.clamp(st.px, EP.Safe.lo(90), EP.Safe.hi(90)); st.tx = EP.U.clamp(st.tx, EP.Safe.lo(90), EP.Safe.hi(90));
       st.men.forEach(m => { m.ph += dt * 1.6; if (m.hit > 0) m.hit = Math.max(0, m.hit - dt * .8); if (m.pop > 0) m.pop += dt; });
       if (st.ball) { const b = st.ball; b.t += dt / .32; b.y = EP.U.lerp(SHOOT_Y - 70, 440, Math.min(1, b.t)) - Math.sin(Math.min(1, b.t) * Math.PI) * 40; b.x = EP.U.lerp(st.px + 28, b.tx, Math.min(1, b.t)); if (b.t >= 1) this.land(); }
     },

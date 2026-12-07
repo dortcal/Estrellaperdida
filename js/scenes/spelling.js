@@ -27,7 +27,7 @@
     const cyc = EP.State.cur().cycle, base = S().calm ? 26 : [0, 40, 46, 52][cyc] + (it.d - 1) * 4;
     const items = it.opts.map((o, i) => { MEAS.font = fontFor(o); const tw = Math.ceil(MEAS.measureText(o).width); return { opt: o, font: fontFor(o), w: Math.max(96, tw + 36), c: COLS[i % 4], ok: o === it.ans }; });
     const cand = EP.U.shuffle(LANES), placed = [];
-    items.forEach(f => { const x = cand.find(x => placed.every(p => Math.abs(p.x - x) >= (p.w + f.w) / 2 + 16)); f.x = x !== undefined ? x : cand[placed.length % cand.length]; placed.push(f); });
+    items.forEach(f => { const x = cand.find(x => placed.every(p => Math.abs(p.x - x) >= (p.w + f.w) / 2 + 16)); f.x = EP.Safe.map(x !== undefined ? x : cand[placed.length % cand.length], 240, 1040, f.w / 2); placed.push(f); });
     return items.map((f, i) => ({ opt: f.opt, font: f.font, w: f.w, x: f.x, y: SPAWN_Y, wait: i * (slow ? 2.4 : 1.7), vy: base * (.9 + Math.random() * .2), c: f.c, ph: Math.random() * 6, gone: false, ok: f.ok }));
   }
   const E = {
@@ -139,7 +139,7 @@
     update(dt) {
       if (st.phase !== 'play' && st.phase !== 'fb') return; const I = EP.Input; const sp = 560;
       if (I.held.left) { st.px -= sp * dt; st.tx = st.px; } if (I.held.right) { st.px += sp * dt; st.tx = st.px; }
-      st.px += (st.tx - st.px) * Math.min(1, dt * 14); st.px = EP.U.clamp(st.px, 200, 1080); st.tx = EP.U.clamp(st.tx, 200, 1080);
+      st.px += (st.tx - st.px) * Math.min(1, dt * 14); st.px = EP.U.clamp(st.px, EP.Safe.lo(90), EP.Safe.hi(90)); st.tx = EP.U.clamp(st.tx, EP.Safe.lo(90), EP.Safe.hi(90));
       if (st.phase !== 'play') return;
       st.flakes.forEach(f => { if (f.gone || st.phase !== 'play') return; if (f.wait > 0) { f.wait -= dt; return; } f.y += f.vy * dt; f.ph += dt * 2; if (f.y > 520 && f.y < GROUND + 30 && Math.abs(f.x - st.px) < 66) this.catchFlake(f); else if (f.y > GROUND + 50) { f.gone = true; EP.Fx.burst(f.x, GROUND + 50, { n: 6, colors: ['#fff', '#8fd3ff'], g: 100 }); } });
       if (st.phase === 'play' && st.flakes.every(f => f.gone)) { // nada atrapado: la misma frase vuelve a caer sin penalización
