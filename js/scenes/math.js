@@ -50,7 +50,7 @@
       st.dom.card.appendChild(st.dom.vb);
       root.appendChild(st.dom.card);
       root.appendChild(h('div', { class: 'abs', style: { right: '24px', top: '200px', display: 'flex', flexDirection: 'column', gap: '12px' } }, EP.UI.btn('🔊 Leer', { cls: 'ghost sm', onclick: () => this.say() }), EP.UI.btn('💡 Pista', { cls: 'ghost sm', onclick: () => this.hint() })));
-      st.dom.hint = h('div', { class: 'bubble abs', style: { left: '24px', bottom: '150px', width: '380px', fontSize: 'calc(19px*var(--ts))', display: 'none' }, role: 'status' }); root.appendChild(st.dom.hint);
+      st.dom.hint = h('div', { class: 'bubble abs', style: { left: '24px', bottom: '200px', width: '380px', fontSize: 'calc(19px*var(--ts))', display: 'none' }, role: 'status' }); root.appendChild(st.dom.hint);
     },
     next() {
       EP.Voice.stop(); st.fb && st.fb.remove(); st.fb = null; st.dom.hint.style.display = 'none'; st.waiting = false;
@@ -108,7 +108,7 @@
     feedback(ok, it, fin) {
       const ans = it.options.find(o => o.v === it.answer).label;
       const msg = ok ? [h('b', null, '¡Muy bien! '), it.rule] : [h('b', null, 'El resultado era ' + ans + '. '), it.rule];
-      const box = h('div', { class: 'fb ' + (ok ? 'ok' : 'no'), role: 'status', style: { left: '24px', bottom: '150px', width: '400px', zIndex: 4 } }, h('div', null, msg));
+      const box = h('div', { class: 'fb ' + (ok ? 'ok' : 'no'), role: 'status', style: { left: '24px', bottom: '200px', width: '400px', zIndex: 4 } }, h('div', null, msg));
       if (!ok) { box.appendChild(h('div', { style: { marginTop: '10px' } }, EP.UI.btn('Seguir ▶', { cls: 'sm green', def: true, onclick: () => { this.next(); } }))); setTimeout(() => { const b = box.querySelector('button'); b && b.focus && b.focus({ preventScroll: true }); }, 20); }
       st.dom.hint.style.display = 'none'; st.fb = box; EP.UI.root().appendChild(box);
     },
