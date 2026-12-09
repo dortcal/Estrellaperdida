@@ -89,8 +89,14 @@
     },
     say() { const it = st.item; if (!it) return; it.repeats++; EP.Voice.say(it.rec ? 'es_sp' + EP.State.cur().cycle + '_' + it.idx : 'es_sp_tts', it.text.replace('{}', it.ans), { sub: false }); },
     hint() {
-      if (st.phase !== 'play') return; const w = st.flakes.filter(f => !f.ok && !f.gone); if (w.length < 1 || st.flakes.filter(f => !f.gone).length <= 2) { EP.UI.toast('Ya quedan pocas opciones'); return; }
-      const f = w[0]; f.gone = true; st.item.hints++; EP.Audio.sfx('pop'); EP.Fx.burst(f.x, f.y, { n: 12 }); EP.UI.toast('Pista: un copo menos'); st.streak = 0; this.upd();
+      if (st.phase !== 'play') return; const it = st.item; if (!it) return;
+      const alive = st.flakes.filter(f => !f.gone), wrong = alive.filter(f => !f.ok), vis = wrong.filter(f => f.wait <= 0 && f.y > 0).sort((a, b) => b.y - a.y);
+      st.streak = 0; it.hints++; this.upd(); EP.Audio.sfx('pop');
+      if (alive.length > 2 && (vis[0] || wrong[0])) {
+        const f = vis[0] || wrong[0]; f.gone = true; EP.Fx.burst(f.x, f.y, { n: 12 }); EP.Fx.text(f.x, Math.max(f.y, 330), 'No es ésta', '#ffd166'); EP.UI.toast('Pista: se va un copo incorrecto 💡');
+      } else {
+        this.say(); EP.UI.toast('Pista: escucha otra vez y piensa qué letra falta 🔊', 3200);
+      }
     },
     onAction() { if (st.phase === 'fb') this.next(); else if (st.phase === 'play') this.say(); },
     upd() { st.dom.pts.textContent = st.pts; st.dom.streak.innerHTML = st.streak > 1 ? `<b class="lilita" style="font-size:26px;color:#ffd166">×${st.streak}</b>` : '–'; },
